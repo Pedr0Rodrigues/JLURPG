@@ -1,0 +1,1711 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ficha JLURPG</title>
+<style>
+:root{
+  --bg:#0b1020;--panel:#151d33;--panel2:#1c2742;--ink:#e9eefb;--mut:#98a4c2;
+  --line:#2a3658;--red:#e23b3b;--blue:#3b82f6;--yel:#f5c400;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100vh;padding-bottom:48px}
+.topo{position:sticky;top:0;z-index:5}
+header.top{background:linear-gradient(90deg,#1d2c5c,#0b1020 70%);border-bottom:3px solid var(--red);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.titulo{font-size:20px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pax{display:flex;gap:18px;align-items:center}
+.pax small{display:block;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
+.pax .disp{font-size:28px;font-weight:900;color:var(--yel);line-height:1}
+.pax .disp.neg{color:var(--bad)}
+.pax .gasto{font-size:14px;color:var(--mut)}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+nav.tabs button{flex:0 0 auto}
+main{padding:14px 16px;max-width:1100px;margin:0 auto}
+h2{margin:0 0 10px;font-size:18px;color:var(--yel);text-transform:uppercase;letter-spacing:.5px}
+h3{margin:14px 0 6px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+label.inl{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:14px;color:var(--ink);letter-spacing:0}
+input,select,textarea{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;text-transform:none;letter-spacing:0;min-width:0}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--red)}
+textarea{width:100%;resize:vertical}
+button{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.sec{background:var(--panel2);border:1px solid var(--line);color:var(--ink)}
+button.perigo{background:#7f1d1d}
+button.peq{padding:4px 9px;font-size:13px}
+button.x{background:transparent;color:var(--bad);border:1px solid #7f1d1d;padding:2px 9px;font-size:14px}
+.tabs button{background:var(--panel2);color:var(--mut);border:1px solid var(--line)}
+.tabs button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.linha{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+.linha:last-child{border-bottom:0}
+.linha .nome{flex:1 1 180px;font-weight:700}
+.linha .sub{color:var(--mut);font-size:13px;font-weight:400}
+.num{font-variant-numeric:tabular-nums;font-weight:800;min-width:44px;text-align:center;font-size:17px}
+.stepper{display:flex;align-items:center;gap:6px}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:var(--panel2);border:1px solid var(--line);color:var(--ink);margin:2px}
+.chip.kit{background:#0f3d2a;border-color:#1e7a50;color:#bff5d4}
+.chip.tier{color:#fff;border:0;font-size:13px}
+.chip.ok2{background:#1e3a8a;border-color:#3b82f6}
+.nota{color:var(--mut);font-size:14px;margin:8px 0 0}
+button.chip{font:inherit;font-size:12px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:2px 9px;border-radius:999px;margin:2px}
+button.chip.kit{background:#0f3d2a;border-color:#1e7a50;color:#bff5d4}
+.aviso{border-radius:10px;padding:10px 12px;margin:0 16px 12px;background:#3f1d1d;border:1px solid var(--bad);color:#ffd7d7;font-size:14px}
+.aviso.warn{background:#3d2e10;border-color:var(--warn);color:#ffe9b8}
+.aviso ul{margin:4px 0 0 18px;padding:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.stat small{display:block;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.stat b{font-size:24px;font-weight:900}
+.scroll{overflow-x:auto}
+table.tab{width:100%;border-collapse:collapse;font-size:13px}
+table.tab th,table.tab td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tab th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+table.tab tr.on td{background:#1f2c52;font-weight:800}
+details{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:6px 0}
+details summary{cursor:pointer;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+details p{color:#cdd6ec;font-size:14px;margin:6px 0 4px}
+details .acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.mut{color:var(--mut)} .neg{color:var(--bad)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(120px);background:#0f172a;border:1px solid var(--yel);color:var(--ink);padding:10px 16px;border-radius:10px;transition:transform .25s;z-index:10;max-width:90vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#toast button{margin-left:10px;padding:4px 10px}
+textarea.previa{height:440px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:#0a0f1d;white-space:pre}
+@media (max-width:640px){
+  .titulo{font-size:17px}
+  .pax .disp{font-size:22px}
+  main{padding:12px 16px}
+}
+
+.hero-sheet{background:#f3f0e8;color:#172033;border:1px solid #c8c1b2;border-radius:14px;overflow:hidden;padding:18px;box-shadow:0 8px 28px #0004;font-family:Georgia,serif}
+.sheet-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:3px solid #172033;padding-bottom:14px}.sheet-kicker{font:700 10px/1.2 system-ui;letter-spacing:2px;color:#59657a}.sheet-head h1{font-size:30px;margin:5px 0;color:#172033}.sheet-head p{margin:0;color:#536078}.sheet-tier{background:#172033;color:#fff;padding:10px 14px;border-radius:8px;font:900 22px system-ui;text-align:center;min-width:82px}.sheet-tier small{display:block;font-size:10px;font-weight:600;color:#d7ddec}.sheet-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;padding:12px 0;border-bottom:1px solid #c8c1b2}.sheet-meta small,.sheet-stats small,.sheet-attr small{display:block;font:700 9px system-ui;letter-spacing:1px;text-transform:uppercase;color:#68738a}.sheet-meta b{font:700 13px system-ui}.sheet-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:8px;padding:14px 0;border-bottom:1px solid #c8c1b2}.sheet-stats>div{background:#e3e6e9;border-radius:7px;padding:8px;text-align:center}.sheet-stats b{font:900 22px system-ui;color:#172033}.sheet-section{padding:12px 0;border-bottom:1px solid #c8c1b2}.sheet-section h2{font:900 13px system-ui;letter-spacing:1px;color:#172033;margin:0 0 8px}.sheet-section h3{font:700 16px Georgia;color:#172033;text-transform:none;margin:0 0 5px}.sheet-section p{margin:5px 0;font:13px/1.45 system-ui;white-space:pre-wrap}.sheet-attrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:7px}.sheet-attr{background:#e3e6e9;border-radius:7px;padding:7px;text-align:center}.sheet-attr b{font:900 20px system-ui}.sheet-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 22px}.sheet-item{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;padding:6px 0;border-bottom:1px dotted #b7b4ad;font:12px system-ui}.sheet-item b{color:#172033}.sheet-item span{color:#59657a;text-align:right}.sheet-item small{flex:1 0 100%;color:#59657a;white-space:pre-wrap}.sheet-chip{display:inline-block;background:#dce2eb;border:1px solid #aab5c6;border-radius:20px;padding:4px 8px;margin:2px;font:12px system-ui}.sheet-footer{padding-top:12px;font:12px system-ui;color:#455168}.sheet-footer p{white-space:pre-wrap}@media print{body{background:#fff;padding:0}.top,#avisos,#tabs,#toast{display:none!important}main{padding:0;max-width:none}.hero-sheet{box-shadow:none;border:0;border-radius:0}.sheet-columns{break-inside:avoid}}
+
+
+/* Ajustes do resumo: informações gerais discretas, atributos em uma única faixa. */
+.sheet-stats-compact{grid-template-columns:repeat(3,minmax(0,1fr));padding:7px 0 5px;border-bottom:0;gap:6px}
+.sheet-stats-compact>div{background:transparent;padding:3px 5px;text-align:left}
+.sheet-stats-compact small{font-size:8px;letter-spacing:.7px}
+.sheet-stats-compact b{font-size:14px;font-weight:700}
+.sheet-stats-combat{grid-template-columns:repeat(4,minmax(0,1fr));padding:5px 0 10px;gap:6px}
+.sheet-stats-combat>div{padding:7px;text-align:center}
+.sheet-stats-combat b{font-size:19px}
+.sheet-attrs{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.sheet-attr{padding:6px 2px;min-width:0}
+.sheet-attr small{font-size:8px;letter-spacing:0}
+.sheet-attr b{font-size:18px}
+.sheet-combat-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.sheet-combat-stats>div{background:#e3e6e9;border-radius:7px;padding:7px 9px;display:flex;justify-content:space-between;align-items:center}
+.sheet-combat-stats small{font:700 9px system-ui;letter-spacing:1px;text-transform:uppercase;color:#68738a}
+.sheet-combat-stats b{font:900 18px system-ui;color:#172033}
+@media(max-width:520px){.sheet-attr small{font-size:7px}.sheet-attr b{font-size:16px}.sheet-stats-compact b{font-size:13px}.sheet-stats-combat b{font-size:17px}}
+</style>
+</head>
+<body>
+
+<div class="topo">
+<header class="top">
+  <div class="titulo"><span id="hdr-heroi">Novo herói</span><span id="hdr-tier"></span></div>
+  <div class="pax">
+    <div><small>PAX disponível</small><span class="disp" id="pax-disp">0</span></div>
+    <div class="gasto"><small>Gastos / total</small><span id="pax-gasto">0</span> / <span id="pax-total">0</span></div>
+  </div>
+</header>
+<nav class="tabs" id="tabs"></nav>
+</div>
+<div id="avisos"></div>
+<main id="main"></main>
+<div id="toast"></div>
+
+<script>
+/* ==============================================================
+   DADOS
+   Nomes e custos seguem o material de referência disponível. Descrições em paráfrase para consulta rápida.
+   ============================================================== */
+const TIERS = {
+  D:{nome:'Ano Um',pax:40,det:12,def:15,atq:1,dado:'1d6',limAtr:6,limPoder:2,hab:2,cor:'#3b82f6'},
+  C:{nome:'Herói Local',pax:60,det:15,def:18,atq:2,dado:'1d6',limAtr:9,limPoder:3,hab:2,cor:'#22c55e'},
+  B:{nome:'Titãs',pax:100,det:20,def:21,atq:3,dado:'1d8',limAtr:12,limPoder:4,hab:3,cor:'#eab308'},
+  A:{nome:'Melhores do Mundo',pax:150,det:30,def:25,atq:4,dado:'1d8',limAtr:18,limPoder:5,hab:3,cor:'#ef4444'},
+  S:{nome:'Lendas',pax:250,det:50,def:30,atq:5,dado:'1d12',limAtr:Infinity,limPoder:Infinity,hab:4,cor:'#a855f7'}
+};
+const ATRS = [
+  {k:'agi',n:'Agilidade',uso:'Iniciativa, Esquiva, Acrobacias'},
+  {k:'pot',n:'Potência',uso:'Força bruta, Dano Físico'},
+  {k:'men',n:'Mente',uso:'Investigação, Tática, Dano Psíquico'},
+  {k:'pre',n:'Precisão',uso:'Bônus de todo Ataque'},
+  {k:'res',n:'Resistência',uso:'Determinação, Redução de Dano'},
+  {k:'esp',n:'Espírito',uso:'Determinação, Dano Mágico'}
+];
+
+/* Técnicas dos Treinamentos Marciais. g = Grau, t = tipo, ac = Ação, d = resumo próprio */
+const TECNICAS = {
+  'Artes Marciais':[
+    {g:1,n:'Artista Marcial',t:'Passiva',d:'Soma seu Grau em Artes Marciais ao Espírito e aos testes de ataque desarmado.'},
+    {g:1,n:'Guarda Alta',t:'Ação',ac:'1 Ação',d:'Seu próximo Bloqueio ganha bônus igual ao Grau em Artes Marciais +1.'},
+    {g:1,n:'Golpe Preciso',t:'Ação',ac:'1 Ação',d:'Seu próximo ataque desarmado soma o Dado de Dano ao teste de ataque.'},
+    {g:1,n:'Jab-Direto',t:'Passiva',d:'Com ataques desarmados, a penalidade de ataques múltiplos cai para –4 (em vez de –5).'},
+    {g:1,n:'Lutador Acrobata',t:'Passiva',d:'Soma o Grau em Artes Marciais à Defesa.'},
+    {g:1,n:'Pugilista',t:'Passiva',d:'Soma o Grau em Artes Marciais à Potência e ao Dano dos ataques desarmados.'},
+    {g:2,n:'Chutes Acrobáticos',t:'Ação',ac:'1 Ação',d:'Move uma Zona atacando vários alvos com um único teste. Com Acrobacia, o teste tem Vantagem.'},
+    {g:2,n:'Faixa Preta',t:'Passiva',d:'A autoridade da sua linhagem marcial lhe dá Vantagem em testes sociais.'},
+    {g:2,n:'Fortificação Corporal',t:'Passiva',d:'Soma o Grau em Artes Marciais à Redução de Dano e à Determinação.'},
+    {g:2,n:'Punhos de Aço',t:'Ação',ac:'1 Ação',d:'Até o fim do Turno, seus ataques desarmados causam Dano extra igual ao Grau +1.'},
+    {g:2,n:'Rasteira Veloz',t:'Ação',ac:'1 Ação',d:'Derruba até 3 inimigos Adjacentes com teste oposto de Agilidade. Não causa Dano.'},
+    {g:3,n:'Arremesso de Judô',t:'Ação',ac:'1 Ação',d:'Usa a força do oponente para arremessá-lo contra outro inimigo Próximo.'},
+    {g:3,n:'Pontos de Pressão',t:'Ação',ac:'1 Ação',d:'Até o fim do Turno, seus ataques desarmados ignoram Defesa e RD do alvo iguais ao Grau +1.'},
+    {g:3,n:'Redirecionar Ataque',t:'Reação',ac:'Reação',d:'Reduz à metade o Dano de um ataque corpo a corpo e devolve parte da força ao agressor.'},
+    {g:4,n:'Golpe Martelo',t:'Ação',ac:'2 Ações',d:'Ataque desarmado que pode deixar o alvo Abalado; o próximo ataque contra ele tem Vantagem.'},
+    {g:4,n:'Nocautes em Série',t:'Ação',ac:'3 Ações',d:'Mais ataques no Turno, com penalidade menor. Derrotar capangas concede ataques extras.'},
+    {g:5,n:'Corpo Perfeito',t:'Passiva',d:'Ganha uma Caixa de Condição extra, não sofre as penalidades de Ferido e recebe RD igual ao Grau.'},
+    {g:5,n:'O Golpe dos Cinco Pontos',t:'Ação',ac:'1 Ação',d:'O dano é aplicado aos poucos, em 5 Turnos do alvo, ignorando RD e Defesa.'}
+  ],
+  'Armas Brancas':[
+    {g:1,n:'Arma Emblemática',t:'Passiva',d:'Com um único tipo de arma branca, soma o Grau em Armas Brancas aos testes de ataque e à Defesa.'},
+    {g:1,n:'Saraivada de Golpes',t:'Ação',ac:'2 Ações',d:'Três ataques em sequência, com penalidade de ataques múltiplos reduzida.'},
+    {g:1,n:'Ataque Preciso',t:'Ação',ac:'1 Ação',d:'Seu próximo ataque soma o Dado de Dano ao teste.'},
+    {g:1,n:'Ataque Violento',t:'Ação',ac:'1 Ação',d:'Soma o dobro do Grau ao Dano, mas o teste de ataque tem Desvantagem.'},
+    {g:1,n:'Investida Súbita',t:'Ação',ac:'1 Ação',d:'Se usar uma ação de movimento antes de atacar, tem Vantagem e bônus de Dano.'},
+    {g:1,n:'Luta com Duas Armas',t:'Passiva',d:'Com uma arma branca em cada mão, a penalidade de ataques múltiplos cai para –4.'},
+    {g:1,n:'Ritmo Afiado',t:'Passiva',d:'Soma o Grau em Armas Brancas à Potência e ao Dano com armas brancas.'},
+    {g:1,n:'Postura Defensiva',t:'Ação',ac:'1 Ação',d:'Seu próximo Bloqueio ganha bônus igual ao Grau em Armas Brancas.'},
+    {g:2,n:'Aparar Golpe',t:'Passiva',d:'Com uma arma branca, seu Bloqueio ganha bônus igual ao Grau.'},
+    {g:2,n:'Ataque em Arco',t:'Ação',ac:'2 Ações',d:'Um ataque contra até 3 adjacentes; cada um recebe metade do Dano.'},
+    {g:2,n:'Saque Rápido',t:'Passiva',d:'Bônus de Iniciativa igual ao Grau. O primeiro teste de ataque da Cena tem Vantagem.'},
+    {g:3,n:'Mestre do Impacto',t:'Passiva',d:'Com armas contundentes, seus ataques ignoram RD do alvo igual ao Grau.'},
+    {g:3,n:'Mestre da Lâmina',t:'Passiva',d:'Com armas cortantes, recebe bônus em Agilidade igual ao Grau.'},
+    {g:3,n:'Mestre da Perfuração',t:'Passiva',d:'Com armas perfurantes, recebe bônus em Precisão e Dano igual ao Grau.'},
+    {g:4,n:'Destruir Defesa',t:'Ação',ac:'1 Ação',d:'Ataque que ignora a RD do inimigo e reduz a RD dele pelo Grau até o seu próximo Turno.'},
+    {g:4,n:'Fama de Duelista',t:'Passiva',d:'Vantagem em testes sociais ligados à sua reputação com uma arma e bônus contra quem conhece sua lenda.'},
+    {g:4,n:'Golpe Debilitante',t:'Ação',ac:'1 Ação',d:'Com acerto, o alvo pode receber um Status conforme a arma: Atordoado, Sangrando ou Lento.'},
+    {g:5,n:'Dança da Lâmina',t:'Ação',ac:'3 Ações',d:'Uma vez por Cena, move e ataca cada adjacente em qualquer ponto do movimento, com redutor de –2.'},
+    {g:5,n:'Mestre das Armas',t:'Passiva',d:'Não pode ser desarmado por meios não mágicos. Pode gastar 1 Ponto de Roteiro para ter uma arma preparada.'}
+  ],
+  'Atirador':[
+    {g:1,n:'Mira Mortífera',t:'Passiva',d:'Soma o Grau em Atirador à Precisão e ao Dano dos ataques com armas à distância.'},
+    {g:1,n:'Tiro com Ricochete',t:'Ação',ac:'1 Ação',d:'Se acertar, o projétil ricocheteia e atinge um segundo alvo Próximo com metade do Dano.'},
+    {g:1,n:'Munição Especial',t:'Ação Livre',ac:'Ação Livre',d:'No início do Turno, prepara munição especial com usos por Cena iguais ao Grau em Atirador.'},
+    {g:2,n:'Atirador Instintivo',t:'Passiva',d:'Pode fazer ataques à distância contra alvos Adjacentes sem sofrer Desvantagem.'},
+    {g:2,n:'Chuva de Balas',t:'Ação',ac:'2 Ações',d:'Escolhe um ponto de uma área e ataca até 3 alvos a uma distância Próxima dele, cada um sofrendo metade do Dano da sua rolagem.'},
+    {g:2,n:'Munição Especial Aprimorada',t:'Passiva',d:'Novas opções para Munição Especial: Disparo de Fumaça (cobertura e Status Cego numa área) e Disparo de Luva de Boxe (Status Atordoado, com Teste Oposto de Resistência).'},
+    {g:3,n:'Disparos Múltiplos',t:'Ação',ac:'2 Ações',d:'Atira em até 3 alvos diferentes; a penalidade de ataques múltiplos da Rodada cai para –3.'},
+    {g:3,n:'Tiro às Cegas',t:'Ação',ac:'2 Ações',d:'Ataca um inimigo cuja posição você conhece, mesmo sem linha de visão, sem Desvantagem.'},
+    {g:3,n:'Tiro Elemental',t:'Passiva',d:'Os ataques podem causar Dano Elemental de um elemento escolhido. Pode ser comprada várias vezes.',multi:true},
+    {g:4,n:'Franco-Atirador',t:'Passiva',d:'Alcance das armas à distância sobe uma categoria. Ganha +2 em testes de ataque para cada categoria de alcance além de Próximo.'},
+    {g:4,n:'Tiro Certeiro',t:'Ação',ac:'2 Ações',d:'Seu próximo teste de ataque à distância nesta Rodada tem Vantagem e, se acertar, bônus no Dano igual ao Tier +1.'},
+    {g:5,n:'Tiro Perfeito',t:'Ação',ac:'1 Ação',d:'Uma vez por Cena, ignora cobertura, RD e o bônus de Defesa vindo de Agilidade. Um tiro que não pode ser evitado.'},
+    {g:5,n:'Mestre Atirador',t:'Passiva',d:'Com sua Arma Favorita, os ataques à distância obtêm Página Dupla ao passar a Tensão 9 ou mais, em vez de 10.'}
+  ]
+};
+const CUSTO_TECNICA_ATIVACAO = {1:'1 Determinação',2:'2 Determinação',3:'4 Determinação',4:'6 Determinação',5:'8 Determinação'};
+const CUSTO_TECNICA_EXTRA = 3;
+
+const CATALOGO = [
+  ['Aquamancia','Superpoder',4],['Ataque Supersônico','Superpoder',3],['Audição Especial','Superpoder',2],
+  ['Autossustento','Superpoder',2],['Campo de Força','Superpoder',3],['Consciência Cósmica','Superpoder',5],
+  ['Controle do Equilíbrio','Superpoder',4],['Controle de Feromônios','Superpoder',4],['Criocinese','Superpoder',5],
+  ['Disparo Energético','Superpoder',4],['Eletrocinese','Superpoder',5],['Empatia Animal','Superpoder',3],
+  ['Empatia Sombria','Superpoder',3],['Fotocinese','Superpoder',5],['Hidrocinese','Superpoder',5],
+  ['Manipulação de Densidade','Superpoder',6],['Metamorfose Corporal','Superpoder',4],['Mimetismo Animal','Superpoder',3],
+  ['Olfato Especial','Superpoder',2],['Oniromancia','Superpoder',5],['Geocinese','Superpoder',5],['Manipulação Climática','Superpoder',6],['Manipulação de Gravidade','Superpoder',6],['O Verde','Superpoder',5],
+  ['Projeção Espiritual','Superpoder',5],['Radiocinese','Superpoder',5],['Regeneração','Superpoder',6],['Restauração','Superpoder',5],
+  ['Resistência Aprimorada','Superpoder',3],['Simbiose Urbana','Superpoder',4],['Superforça','Superpoder',3],
+  ['Teletransporte','Superpoder',5],['Toxinas','Superpoder',4],['Velocidade Sobre-Humana','Superpoder',3],
+  ['Visão Especial','Superpoder',3],['Portais Dimensionais','Superpoder',5],['Voo','Superpoder',4],
+  ['Artes Marciais','Treinamento Marcial',6],['Armas Brancas','Treinamento Marcial',6],['Atirador','Treinamento Marcial',6],
+  ['Feitiçaria','Magia',6],['Artes Ocultas','Magia',6],['Pacto das Trevas','Magia',6],
+  ['Aliado Robótico','Tecnologia',4],['Criação Tecnológica','Tecnologia',5],['Arma de Energia','Tecnologia',4],['Esferas Tecnológicas','Tecnologia',4],
+  ['Exoesqueleto','Tecnologia',8],['Mochila a Jato','Tecnologia',4],['Mecha Gigante','Tecnologia',10],
+  ['Anel do Lanterna Verde','Artefato',12],['Anel da Lanterna Violeta','Artefato',12],['Armadura Égide','Artefato',12],
+['Cajado Cósmico','Artefato',12],['Elmo do Destino','Artefato',12],['Anel do Coração Estelar','Artefato',12],['Espada Ceifadora de Almas','Artefato',12],
+  ['Laço da Verdade','Artefato',12],['Garra de Hórus','Artefato',12],['Lança do Destino','Artefato',15],
+  ['Livro do Destino','Artefato',12],['Tridente de Poseidon','Artefato',10],['Totem Tantu','Artefato',12],
+  ['O Escaravelho','Artefato',15],['Ampulheta do Homem-Hora','Artefato',10],
+  ['Orbe de Rá','Artefato',12],['Braceletes da Submissão','Artefato',5],
+  ['Absorção de Energia','Superpoder',5],['Absorção de Poderes','Superpoder',7],['Aerocinese','Superpoder',5],
+  ['Pirocinese','Superpoder',5],['Duplicação','Superpoder',5],['Elasticidade','Superpoder',5],
+  ['Explosão','Superpoder',5],['Forma Gigante','Superpoder',5],['Forma Minúscula','Superpoder',4],
+  ['Presas/Garras','Superpoder',4],['Ilusionismo','Superpoder',4],['Invisibilidade','Superpoder',5],
+  ['Intangibilidade','Superpoder',6],['Invulnerabilidade','Superpoder',12],['Manipulação de Sombras','Superpoder',4],
+  ['Magnetismo','Superpoder',5],['Manipulação Cronal','Superpoder',12],['Precognição','Superpoder',5],
+  ['Supersalto','Superpoder',2],['Telecinese','Superpoder',4],['Telepatia','Superpoder',4],
+  ['Tecnopatia','Superpoder',5],['Supersopro','Superpoder',4],['Força de Aceleração','Superpoder',12],
+  ['Hiperosmia','Superpoder',3],['A Matriz Nuclear','Superpoder',15]
+].map(([nome,cat,custo])=>({nome,cat,custo}));
+const CATS_PODER = ['Superpoder','Treinamento Marcial','Magia','Tecnologia','Artefato'];
+
+/* Conhecimentos (custo 4 PAX) */
+const CONHECIMENTOS = [
+  {n:'Acadêmico',d:'Especialista em uma área (história, jornalismo, línguas etc.). Vantagem em pesquisas, um contato especialista que faz um favor uma vez por Edição e redução de Tensão de 5 entre pares da área.'},
+  {n:'Acrobacia',d:'Movimentos ágeis: escalar, saltar entre prédios e manobras acrobáticas. Vantagem em escalada e saltos, sucesso automático em uma façanha de salto por Edição e redução de Tensão ao atravessar obstáculos.'},
+  {n:'Artes',d:'Canto, dança, pintura, escrita e outras artes. Inspira aliados, recupera Determinação ou remove Condições.'},
+  {n:'Ciências Biológicas',d:'Biologia, genética, botânica e toxicologia. Analisa amostras e cria compostos rápidos fora de combate.'},
+  {n:'Mundo Corporativo',d:'Negociação, finanças e influência. Permite adquirir itens e atacar recursos de rivais.'},
+  {n:'Diplomacia',d:'Política e negociação. Reduz Tensão em testes sociais com líderes e permite refazer falhas.'},
+  {n:'Engenharia',d:'Construções e mecanismos. Conserta objetos e cria Apetrechos improvisados.'},
+  {n:'Espionagem',d:'Infiltração, disfarces, documentos falsos e memória detalhada.'},
+  {n:'Estratégia',d:'Táticas e planejamento. Analisa alvos e permite usar Táticas mais vezes.'},
+  {n:'Investigação',d:'Pistas e rastros. Vantagem em buscar pistas e seguir rastros.'},
+  {n:'Liderança',d:'Dá ordens a si e aos aliados (Tier +1 por Edição) e coordena multidões.'},
+  {n:'Medicina',d:'Primeiros socorros e cirurgia. Remove Condições e recupera Determinação de feridos.'},
+  {n:'Mundo do Crime',d:'Submundo, gangues e informantes. Obtém favores e informações de criminosos.'},
+  {n:'Ocultismo',d:'Rituais, artefatos e magia. Vantagem em testes arcanos e um amuleto de Magia.'},
+  {n:'Pilotagem',d:'Veículos terrestres, aéreos e naves. Vantagem em dirigir e golpes com veículos.'},
+  {n:'Psicologia',d:'Comportamento e motivações. Lê alvos e oferece sessões terapêuticas.'},
+  {n:'Subterfúgio',d:'Furtividade, fechaduras e fuga. Vantagem em se esgueirar e escapar de cativeiro.'},
+  {n:'Sobrevivência',d:'Ambientes hostis: abrigo, água, comida e rastreamento.'},
+  {n:'Tecnologia',d:'Eletrônica e hacking. Vantagem em invadir sistemas e acesso a Apetrechos tecnológicos.'}
+];
+
+/* Traços: cat = Simples (4), Intermediário (6), Avançado (12) */
+const TRACOS = [
+  {n:'Atirador Nato',cat:'Simples',pre:'Atirador',d:'Gasta 1 Determinação para somar +3 ao Dano de um ataque à distância, até o valor da Precisão.'},
+  {n:'Beleza Rara',cat:'Simples',d:'Uma vez por Cena, gasta 2 Determinação para tirar sucesso padrão num teste social de persuasão ou sedução.'},
+  {n:'Casca-Grossa',cat:'Simples',d:'RD 2. Ao marcar K.O., ainda pode agir mais um Turno antes de cair.'},
+  {n:'Contato Confiável',cat:'Simples',d:'Uma vez por Edição, faz uma pergunta ao Editor e recebe uma pista útil com Vantagem.'},
+  {n:'Dupla Dinâmica',cat:'Simples',d:'Vínculo com outro Herói que também tenha o traço. Ganha Determinação, Precisão e Defesa juntos, divide Dano e pode fazer Ataque Sincronizado.'},
+  {n:'Afiliação',cat:'Simples',d:'Membro de uma organização conhecida. Gasta 2 Determinação para Vantagem em teste social e pode pedir auxílio uma vez por Edição.'},
+  {n:'Frase de Efeito',cat:'Simples',d:'Uma frase combinada com o Editor. Uma vez por Cena, ao bradá-la, ganha Vantagem em todos os testes até o próximo Turno.'},
+  {n:'Apetrechos de Bolso',cat:'Simples',d:'Gasta 1 Determinação uma vez por Cena para obter um Apetrecho da lista.'},
+  {n:'Influencer',cat:'Simples',d:'Uma vez por Edição, recebe um Mimo (item pequeno), com Vantagem no primeiro uso.'},
+  {n:'Magia Falada',cat:'Simples',pre:'Magia',d:'Ao falar o nome do feitiço de trás para frente, reduz o custo do feitiço em 1 Determinação.'},
+  {n:'Motorista Fantástico',cat:'Simples',pre:'Conhecimento Pilotagem',d:'Gasta 2 Determinação para Vantagem no próximo teste de pilotagem.'},
+  {n:'Poliglota',cat:'Simples',d:'Lê e fala todos os idiomas humanos comuns e aprende novos idiomas rapidamente.'},
+  {n:'Voz da Multidão',cat:'Simples',d:'Vantagem em testes para dar instruções e acalmar multidões em Cenas de Resgate.'},
+  {n:'Arma Icônica',cat:'Intermediário',d:'Uma arma marca registrada que dá +2 em Ataque e Dano quando você a usa.'},
+  {n:'Base de Operações',cat:'Intermediário',d:'Um QG com recursos. Dá +3 em Mente para pesquisas e recupera todas as Condições ao repousar.'},
+  {n:'Fama',cat:'Intermediário',pre:'Tier C ou superior',d:'Figura pública: Vantagem em testes sociais com cidadãos e autoridades. Pode incitar a multidão para atrapalhar um vilão.'},
+  {n:'Mentor',cat:'Intermediário',d:'Uma figura que orienta você. Uma vez por Edição, recupera Determinação igual ao dobro do Tier e ganha Vantagem no próximo teste.'},
+  {n:'Metalutador',cat:'Intermediário',pre:'Metahumano',d:'Recebe Grau 1 em um Treinamento Marcial à sua escolha e pode comprar Graus adicionais pagando o custo normal.'},
+  {n:'Moral de Aço',cat:'Intermediário',d:'Vantagem contra controle mental e emocional e imunidade ao Status Assustado.'},
+  {n:'Forma Alternativa',cat:'Intermediário',d:'Uma forma civil separada, com ficha própria de 10 PAX, sem benefícios de Origem e sem Poderes. Alterna entre formas com um gatilho.'},
+  {n:'Iniciação Mágica',cat:'Intermediário',d:'Um resquício de magia: escolha um efeito de Grau 1 da Feitiçaria e conjure-o normalmente.'},
+  {n:'Pet',cat:'Intermediário',d:'Um companheiro leal controlado pelo Editor. Começa com Defesa 12 e 2 Caixas de Condição, e você escolhe Características para ele.'},
+  {n:'Portador',cat:'Intermediário',d:'Carrega um Artefato lendário da lista (ainda paga o custo do Artefato). Só pode ser escolhido uma vez.'},
+  {n:'Recursos Financeiros',cat:'Intermediário',d:'Gasta 2 Determinação para ter acesso a um item mundano, inclusive veículos, até o fim da Edição.'},
+  {n:'Sidekick',cat:'Intermediário',d:'Foi ajudante de um herói conhecido. Vantagem em testes sociais como ex-sidekick e pode limpar uma Condição uma vez por Edição.'},
+  {n:'Perene',cat:'Intermediário',d:'O corpo parou de envelhecer. Imune ao envelhecimento natural e à morte por velhice.'},
+  {n:'Veículo Especial',cat:'Intermediário',d:'Veículo customizado (Defesa 15, 2 Caixas de Condição) com Melhorias escolhidas de uma lista (carga, voo, submersível, armamento, blindagem etc.).'},
+  {n:'Bilionário',cat:'Avançado',d:'Fonte inesgotável de dinheiro mundano. Recebe Recursos Financeiros e pode obter itens fora do padrão uma vez por Edição. Desconto em Base, Fortaleza e Veículos.'},
+  {n:'Destino Profetizado',cat:'Avançado',d:'Seu nascimento foi previsto. Recebe 1 Ponto de Roteiro Individual por Edição e, na primeira vez na campanha, pode sobreviver ao K.O.'},
+  {n:'Intelecto Brilhante',cat:'Avançado',pre:'Mente 9 ou maior',d:'+3 em Mente, Conhecimentos pela metade do custo (mínimo 1), Vantagem em Mente pagando 3 Determinação, e anula um ataque uma vez por Edição.'},
+  {n:'Força Interior',cat:'Avançado',pre:'Humano',d:'+2 em Espírito e Mente. Uma vez por Edição, recupera Determinação igual ao máximo do Dado de Dano do Tier.'},
+  {n:'Imortal',cat:'Avançado',d:'Ao ser levado a K.O. pela primeira vez a cada Edição, pode se reerguer com 1 Determinação e Ferido. Não pode usar Morte Heroica.'},
+  {n:'Fortaleza Oculta',cat:'Avançado',d:'Um santuário de alta tecnologia ou mística com laboratório e celas. Interlúdios lá são seguros e dão Vantagem em pesquisa.'},
+  {n:'Rede Global de Espiões',cat:'Avançado',d:'Uma rede de agentes pelo mundo. Uma vez por Edição, obtém vigilância ou um dossiê completo sobre um alvo.'},
+  {n:'Mordomo',cat:'Avançado',d:'Um mordomo sempre pronto para ajudar. Uma vez por Cena, fornece uma informação, uma desculpa ou um chá que recupera 10 Determinação.'},
+  {n:'Veículo Lendário',cat:'Avançado',d:'Plataforma móvel (Defesa 20, 4 Caixas de Condição, RD 4) com três Sistemas escolhidos, como voo espacial, canhão principal, camuflagem, centro de comando ou transporte em massa.'}
+];
+const CUSTO_TRACO = {Simples:4,'Intermediário':6,'Avançado':12};
+
+/* Limitações (complicações) */
+const LIMITACOES = [
+  {n:'Má Reputação',tipo:'Arquétipo: Anti-Herói',d:'Em Cenas de Resgate, o custo de Determinação dos Poderes aumenta em 2.'},
+  {n:'Vontade Superior',tipo:'Arquétipo: Avatar Escolhido',d:'No começo da Edição, role 1d20. Em 7 ou menos, recebe um objetivo do Editor. Se falhar, perde os Poderes até o fim da Edição.'},
+  {n:'Código de Conduta',tipo:'Arquétipo: Campeão do Amanhã',d:'Escolha um código (Dar o Exemplo, A César o que é de César ou Proteção). Quebrá-lo faz perder toda a Determinação.'},
+  {n:'Pés no Chão',tipo:'Arquétipo: Cavaleiro das Trevas',d:'Só Treinamento Marcial e Tecnologia podem passar do Grau 1.'},
+  {n:'Caso Arquivado',tipo:'Arquétipo: Detetive',d:'Uma vez por Edição, o caso volta à tona e você sofre Desvantagem em testes sociais até o fim da Cena.'},
+  {n:'Código do Diplomata',tipo:'Arquétipo: Emissário da Paz',d:'Não ataca sem aviso nem alvo que não agiu com agressão. Quebrar o código faz perder toda a Determinação até o fim da Cena.'},
+  {n:'Efeito Colateral',tipo:'Arquétipo: Enfurecido',d:'Em uma Cena, não pode ajudar civis até a ameaça estar totalmente neutralizada.'},
+  {n:'Pesada é a Coroa',tipo:'Arquétipo: Nobre',d:'No começo da Edição, role 1d20. Em 5 ou menos, seu reino exige sua atenção nos bastidores.'},
+  {n:'Inexperiência',tipo:'Arquétipo: Novato',d:'Na primeira Rodada de Combate ou Resgate, o custo de Determinação das suas habilidades aumenta em 2.'},
+  {n:'Natureza Performática',tipo:'Arquétipo: Performista',d:'Sem público (civis, repórteres ou vilões) para testemunhar suas ações, você perde o ânimo. O efeito exato é definido com o Editor.'},
+  {n:'Manifesto',tipo:'Arquétipo: Revolucionário',d:'Crie um manifesto com as diretrizes que segue. Agir contra ele faz perder toda a Determinação até o fim da Cena.'},
+  {n:'O Dever Chama',tipo:'Arquétipo: Soldado da Causa',d:'Uma vez por Edição, o Editor pode tirá-lo da Cena por 1 Rodada por causa de uma missão em outro lugar.'},
+  {n:'Desconexão',tipo:'Arquétipo: Viajante',d:'–2 em testes sociais com pessoas que não conhecem a realidade da sua origem.'},
+  {n:'Elemento',tipo:'Vulnerabilidade ou Anulação',d:'Afetado por um elemento específico, como fogo, gelo, água ou eletricidade.'},
+  {n:'Som',tipo:'Vulnerabilidade ou Fraqueza',d:'Sensível a certas frequências: recebe o dobro de Dano ou o Status Enfraquecido.'},
+  {n:'Cor',tipo:'Vulnerabilidade',d:'Quando uma cor específica é usada contra você, recebe o Status Vulnerável.'},
+  {n:'Código de Conduta (geral)',tipo:'Fraqueza',d:'Segue uma diretriz à risca. Se falhar, fica Abalado até a próxima Edição.'},
+  {n:'Conectividade',tipo:'Anulação',d:'Precisa de uma conexão (rede, natureza) para usar seus Poderes.'},
+  {n:'Magia',tipo:'Vulnerabilidade',d:'Recebe o Status Vulnerável quando é alvo de efeitos mágicos.'},
+  {n:'Dia/Noite',tipo:'Debilitação',d:'Luz solar ou escuridão enfraquece: recebe Cansado enquanto exposto e não se recupera dele.'},
+  {n:'Anacronismo',tipo:'Impossibilidade',d:'Não lida com tecnologia: sem Traços ou Conhecimentos tecnológicos, falha automaticamente e sofre +1 Dado de Dano dessas fontes.'},
+  {n:'Plantas',tipo:'Vulnerabilidade',d:'Recebe o Status Vulnerável quando é alvo de ataques ou efeitos que usam plantas diretamente.'},
+  {n:'Ilusões',tipo:'Fraqueza',d:'Recebe o Status Abalado quando exposto a ilusões.'},
+  {n:'Símbolo',tipo:'Fraqueza',d:'Fica Abalado quando exposto a um símbolo específico.'},
+  {n:'Fonte de Energia',tipo:'Anulação',d:'Os Poderes dependem de uma fonte. Sem contato com ela, ficam desligados até o fim da Cena.'},
+  {n:'Pessoa Importante',tipo:'Fraqueza',d:'Se um vilão ameaçar alguém importante para você, recebe o Status Abalado.'},
+  {n:'Bateria',tipo:'Anulação',d:'Quando a Determinação chega a zero, precisa de uma Cena de Interlúdio para recarregar.'},
+  {n:'Excesso de Confiança',tipo:'Fraqueza',d:'Uma vez por Cena, o Editor pode impor Desvantagem em um ataque ou defesa.'},
+  {n:'Poder Incontrolável',tipo:'Anulação',d:'Sob grande estresse, faz teste de Espírito. Se falhar, os Poderes ficam anulados por uma Rodada.'},
+  {n:'Fisiologia Exótica',tipo:'Debilitação',d:'Depende de algo raro. Se ficar privado disso por mais de uma Edição, recebe o Status Exausto.'},
+  {n:'Paranoia',tipo:'Fraqueza',d:'Em situações que exigem confiança cega, faz teste de Mente. Se falhar, fica Abalado.'},
+  {n:'Fobia',tipo:'Fraqueza',d:'Diante da fonte do medo, faz teste de Mente com Desvantagem ou fica Assustado até o fim da Cena.'},
+  {n:'Palavra-Chave',tipo:'Anulação',d:'Os Poderes são ativados e desativados por uma palavra. Gasta 2 Ações para proferi-la.'},
+  {n:'Kryptonita Verde',tipo:'Vulnerabilidade de Origem: Kryptoniano',d:'A exposição à kryptonita verde enfraquece o herói kryptoniano e pode comprometer seus poderes.'},
+  {n:'Sol Vermelho',tipo:'Anulação de Origem: Kryptoniano',d:'A exposição à radiação de um sol vermelho suprime as capacidades especiais ligadas à fisiologia kryptoniana.'},
+  {n:'Pirofobia Marciana',tipo:'Fraqueza de Origem: Marciano',d:'A proximidade do fogo provoca medo intenso e vulnerabilidade a efeitos de fogo.'},
+  {n:'Rádion',tipo:'Vulnerabilidade de Origem: Novo Deus',d:'O rádion é uma substância especialmente perigosa para os Novos Deuses.'},
+  {n:'Privação Ultravioleta',tipo:'Debilitação ou Anulação de Origem: Tamaraneano',d:'A ausência de condições adequadas de luz e temperatura pode comprometer capacidades características da origem.'},
+  {n:'Vulnerabilidade a Frio',tipo:'Vulnerabilidade de Origem: Velocista',d:'O frio pode prejudicar a conexão do velocista com suas capacidades extraordinárias.'},
+  {n:'Entrando em Parafuso',tipo:'Arquétipo: Gênio',d:'Sua Iniciativa passa a ser 10 + Agilidade – Mente.'},
+  {n:'Peso da Expectativa',tipo:'Arquétipo: Herdeiro do Manto',d:'Uma vez por Edição, quando comparado ao manto do antecessor, marca uma Condição.'},
+  {n:'Limitação Inerente (Sensorial)',tipo:'Fraqueza de Origem: Meta-Animal',d:'Vulnerável a ataques sensoriais de luz, som ou gás e recebe Desvantagem na próxima rolagem após ser atingido.'},
+];
+
+/* Complicações automáticas vinculadas à Origem. Não são removíveis na ficha. */
+const COMPLICACOES_ORIGEM = {
+  'Kryptoniano':['Kryptonita Verde','Sol Vermelho'],
+  'Metahumano':['Limitação obrigatória'],
+  'Marciano':['Pirofobia Marciana'],
+  'Novo Deus':['Rádion'],
+  'Tamaraneano':['Privação Ultravioleta'],
+  'Meta-Animal':['Limitação Inerente (Sensorial)'],
+  'Velocista':['Vulnerabilidade a Frio'],
+  'Mítico':['Fonte de Poder','Fraqueza de Outro Mundo']
+};
+function complicacoesFixasAtuais(){
+  const itens=[];
+  const arq=ARQUETIPOS[F.ident.arquetipo];
+  if(arq?.lim){ const l=LIMITACOES.find(x=>x.n===arq.lim); itens.push({chave:'arquetipo-'+slug(F.ident.arquetipo),nome:arq.lim,tipo:'Complicação do Arquétipo: '+F.ident.arquetipo,descricao:l?.d||(arq.lim==='Limitação obrigatória'?'A Origem Metahumano exige que o herói tenha uma limitação. Defina sua natureza com o Editor.':'Complicação vinculada ao Arquétipo.')}); }
+  (COMPLICACOES_ORIGEM[F.ident.origem]||[]).forEach((nome,j)=>{ const l=LIMITACOES.find(x=>x.n===nome); itens.push({chave:'origem-'+slug(F.ident.origem)+'-'+j,nome,tipo:'Complicação da Origem: '+F.ident.origem,descricao:l?.d||(nome==='Limitação obrigatória'?'A Origem Metahumano exige que o herói tenha uma limitação. Defina sua natureza com o Editor.':nome==='Fonte de Poder'?'A Origem Mítico exige que o herói tenha uma fonte para seus poderes. Detalhe sua natureza com o Editor.':nome==='Fraqueza de Outro Mundo'?'A Origem Mítico exige uma fraqueza ligada a outro mundo. Detalhe sua natureza com o Editor.':'Complicação vinculada à Origem.')}); });
+  F.complicacoesFixas=F.complicacoesFixas||{};
+  itens.forEach(x=>{ if(F.complicacoesFixas[x.chave]===undefined) F.complicacoesFixas[x.chave]=''; });
+  return itens;
+}
+
+
+/* Apetrechos (1 PAX cada, 3 usos por Edição) */
+const APETRECHOS_DESC = {
+  'Arpéu':'Move você uma categoria de Alcance em qualquer direção.',
+  'Puxa e Bate':'Ataque à distância que puxa o alvo uma categoria em sua direção, se acertar.',
+  'Bomba Adesiva':'O alvo faz teste de Agilidade ou fica Imobilizado até o fim do próximo Turno dele.',
+  'Bombas de Fumaça':'Área com visão prejudicada por 1 Rodada.',
+  'Sequenciador Criptográfico':'Vantagem em testes para hackear, desativar travas ou decifrar mensagens.',
+  'Gás do Sono':'Alvo faz teste de Resistência ou fica Adormecido até o fim do próximo Turno dele.',
+  'Holograma Pessoal':'Holograma que atrai o primeiro ataque do inimigo, que perde a Ação.',
+  'Kit Médico':'Remove uma Condição de um alvo Adjacente.',
+  'Máscara Alteradora':'Muda sua aparência e feições até o fim da Cena.',
+  'P.E.M. (Pulso Eletromagnético)':'Desativa eletrônicos próximos por uma Cena. Robôs e armaduras fazem teste ou perdem habilidades por 1 Rodada.',
+  'Rastreador':'Coloca um GPS em uma pessoa ou objeto.',
+  'Respirador':'Respira normalmente em ambientes aquáticos até o fim da Cena.'
+};
+
+/* Equipamentos */
+const EQUIP_CATALOGO = [
+  {nome:'Arma marcial (espada, bastão, tridente…)',tipo:'marcial',base:1,nota:'+1 de Dano (não cumulativo). Pode receber Material Especial.'},
+  {nome:'Arma à distância (arco, bumerangue, energética…)',tipo:'distancia',base:1,nota:'+1 de Ataque. Alcance Próximo. Pode receber Material Especial.'},
+  {nome:'Armadura Amazona',tipo:'armadura',base:4,def:1,rd:1,agi:1,nota:'+1 Defesa, +1 Agilidade, +1 RD.'},
+  {nome:'Armadura de Batalha de Apokolips',tipo:'armadura',base:5,def:3,rd:3,agi:-3,nota:'+3 Defesa, +3 RD e penalidade de –3 em Agilidade enquanto vestida.'},
+  {nome:'Traje Reforçado com Kevlar',tipo:'armadura',base:2,def:1,rd:1,agi:0,nota:'+1 Defesa, +1 RD e +2 RD extra contra projéteis (não aplicado sozinho).'},
+  {nome:'Armadura de Promécio',tipo:'armadura',base:4,def:2,rd:2,agi:0,nota:'+2 Defesa, +2 RD.'},
+  {nome:'Armadura de Metal Enésimo',tipo:'armadura',base:6,def:1,rd:1,agi:0,nota:'+1 Defesa, +1 RD. Voo e Regeneração G1 enquanto vestida.'},
+  {nome:'Armadura personalizada',tipo:'armadura',base:0,def:0,rd:0,agi:0,nota:'Armadura criada por você: ajuste nome, custo, Defesa, RD e Agilidade.'}
+];
+APETRECHOS_DESC && Object.keys(APETRECHOS_DESC).forEach(n=>EQUIP_CATALOGO.push({nome:n,tipo:'apetrecho',base:1,usos:3,nota:APETRECHOS_DESC[n]+' 3 usos por Edição.'}));
+const MATERIAIS = {
+  'nenhum':{n:'Nenhum',custo:0},
+  'Kryptonita':{n:'Kryptonita (+10 PAX)',custo:10,tipos:['marcial','distancia']},
+  'Metal Enésimo':{n:'Metal Enésimo (+5 PAX, só marcial)',custo:5,tipos:['marcial']},
+  'Promécio':{n:'Promécio (+7 PAX; ignora RD igual ao Tier)',custo:7}
+};
+const TIPO_NOME = {marcial:'Arma marcial',distancia:'Arma à distância',armadura:'Armadura',apetrecho:'Apetrecho',outro:'Outro'};
+
+/* Origens */
+const ORIGENS = {
+  'Amazona':{concede:[{nome:'Braceletes da Submissão',grau:1,gratis:true}],escolhaGratis:['Armas Brancas','Atirador'],kit:['Resistência Aprimorada','Superforça','Treinamento Marcial','Velocidade Sobre-Humana'],nota:'Braceletes da Submissão (Artefato G1), Traço Perene e Grau 1 em Armas Brancas ou Atirador.'},
+  'Atlante':{kit:['Aquamancia','Resistência Aprimorada','Superforça','Armas Brancas','Velocidade Sobre-Humana'],nota:'Corpo Anfíbio: Velocidade Sobre-Humana G1 quando submerso. Treinamento Marcial do Kit restrito a Armas Brancas.'},
+  'Clone':{kitAll:true,teto:4,nota:'Matriz Imperfeita: o Kit são os Poderes do herói ou vilão escolhido, até Grau 4. +1 Conhecimento. Algo Mais: 1 Superpoder fora do limite.'},
+  'Construto':{kit:['Autossustento','Disparo Energético','Exoesqueleto','Aerocinese','Criocinese','Eletrocinese','Hidrocinese','Pirocinese','Superforça','Resistência Aprimorada','Tecnopatia','Voo'],nota:'Recebe uma Melhoria de Construto à sua escolha (ex.: Computador Embutido, Arma Acoplada ou IA Tática). Manipulação Elemental: escolha um elemento (ainda não é aplicado automaticamente).'},
+  'Homo Magi':{kit:['Campo de Força','Ilusionismo','Magia','Portais Dimensionais','Voo'],nota:'Aptidão Mágica: Conhecimento Ocultismo.'},
+  'Humano':{kit:['Treinamento Marcial','Tecnologia','Artefato','Artes Ocultas','Pacto das Trevas'],soKit:true,nota:'Um Poder G1 gratuito do Kit, 1 Conhecimento e 1 Traço Básico. Não pode comprar Poderes fora do Kit.'},
+  'Kryptoniano':{kit:['Autossustento','Disparo Energético','Invulnerabilidade','Resistência Aprimorada','Visão Especial','Audição Especial','Olfato Especial','Superforça','Supersopro','Velocidade Sobre-Humana','Voo'],nota:'Sangue de Krypton: perde Superpoderes sob Kryptonita verde ou sol vermelho.'},
+  'Marciano':{kit:['Disparo Energético','Invisibilidade','Intangibilidade','Metamorfose Corporal','Regeneração','Resistência Aprimorada','Visão Especial','Audição Especial','Olfato Especial','Superforça','Telecinese','Telepatia','Velocidade Sobre-Humana','Voo'],nota:'Pirofobia: Assustado perto de fogo e Vulnerável a Dano de fogo.'},
+  'Meta-Animal':{escolhaGratis:['Presas/Garras','Visão Especial','Audição Especial','Olfato Especial'],kit:['Empatia Animal','Presas/Garras','Mimetismo Animal','Treinamento Marcial','Resistência Aprimorada','Visão Especial','Audição Especial','Olfato Especial','Hiperosmia','Superforça','Velocidade Sobre-Humana'],nota:'Adaptação Superior: G1 em Presas/Garras ou em um dos Sentidos (Visão, Audição ou Olfato).'},
+  'Metahumano':{kitCats:['Superpoder'],unicoTopo:true,nota:'Limitação obrigatória. Só um Poder pode estar no Grau máximo do Tier; os demais ficam um Grau abaixo.'},
+  'Mítico':{kit:['Autossustento','Disparo Energético','Empatia Sombria','Invulnerabilidade','Magia','Manipulação de Sombras','O Verde','Regeneração','Resistência Aprimorada','Visão Especial','Audição Especial','Olfato Especial','Superforça','Teletransporte','Velocidade Sobre-Humana'],nota:'Fonte de Poder e Fraqueza de Outro Mundo obrigatórias. Herança Sobrenatural: Ocultismo.'},
+  'Novo Deus':{concede:[{nome:'Autossustento',grau:1,gratis:true}],kit:['Autossustento','Invulnerabilidade','Resistência Aprimorada','Visão Especial','Audição Especial','Olfato Especial','Superforça','Treinamento Marcial','Velocidade Sobre-Humana','Voo'],nota:'Vulnerável a Rádion. Ascensão Divina ao chegar ao Tier A.'},
+  'Tamaraneano':{kit:['Disparo Energético','Resistência Aprimorada','Superforça','Treinamento Marcial','Voo'],nota:'Privação Ultravioleta: pode perder Voo e Disparo Energético em escuridão ou frio absoluto.'},
+  'Thanagariano':{concede:[{nome:'Voo',grau:1,gratis:true},{nome:'Armas Brancas',grau:1,gratis:true}],kit:['Superforça','Resistência Aprimorada','Visão Especial','Audição Especial','Olfato Especial','Treinamento Marcial','Voo'],nota:'Asas de Metal Enésimo: Voo G1 (não conta como o G1 gratuito do Kit).'},
+  'Velocista':{concede:[{nome:'Força de Aceleração',grau:1,gratis:true}],kit:['Força de Aceleração','Intangibilidade','Manipulação Cronal','Eletrocinese','Resistência Aprimorada','Regeneração'],soKit:true,nota:'Força de Aceleração G1. Só Superpoderes do Kit. Vulnerável a frio.'}
+};
+const ORIGEM_NOMES = Object.keys(ORIGENS);
+const ARQUETIPOS = {
+  'Anti-Herói':{lim:'Má Reputação',hab:['Amigo de um Amigo','Jogo Sujo','Eu Sigo Outras Regras','Lobo Solitário']},
+  'Avatar Escolhido':{lim:'Vontade Superior',hab:['Assistência Superior','Visão do Destino','Marca do Escolhido','Dádiva Poderosa']},
+  'Campeão do Amanhã':{lim:'Código de Conduta',hab:['Presença Inspiradora','Ninguém Fica Para Trás!','Heroísmo Clássico','Verdade e Justiça']},
+  'Cavaleiro das Trevas':{lim:'Pés no Chão',hab:['Eu sou a Noite','Artista Marcial','Preparo','Cinto de Utilidades']},
+  'Detetive':{lim:'Caso Arquivado',hab:['Elementar!','Inquisidor','Só Mais Uma Coisa…','Caderno de Anotações']},
+  'Emissário da Paz':{lim:'Código do Diplomata',hab:['Frente Unificada','Voz do Embaixador','Fluidez Marcial','Requisição Soberana']},
+  'Enfurecido':{lim:'Efeito Colateral',hab:['Tudo no Ringue','Quebra-Correntes','Vermelho de Raiva','Mundo de Papelão']},
+  'Gênio':{lim:'Entrando em Parafuso',hab:['Xeque-Mate','É Trivial!','Conhecimento Tecnológico','Bláblalogia']},
+  'Herdeiro do Manto':{lim:'Peso da Expectativa',hab:['Honrando o Manto','Passos Ancestrais','Peso do Símbolo']},
+  'Nobre':{lim:'Pesada é a Coroa',hab:['Sangue Azul','Você Sabe Com Quem Está Falando?','Herança Real','Aura Soberana']},
+  'Novato':{lim:'Inexperiência',hab:['Distração Engraçadinha','Sorte de Principiante','É Meu Primeiro Dia!','Conquistando o Público','Elemento Surpresa!']},
+  'Performista':{lim:'Natureza Performática',hab:['Entrada Triunfal','Gran Finale','Só Eu Achei Isso Estranho?']},
+  'Revolucionário':{lim:'Manifesto',hab:['Contra a Máquina','Discurso Bombástico','Pela Causa','Conversão Convincente']},
+  'Soldado da Causa':{lim:'O Dever Chama',hab:['Auxílio da Tropa','O Juramento','Formação!']},
+  'Viajante':{lim:'Desconexão',hab:['Olhar do Forasteiro','Lá Na Minha Terra…','Força dos Ancestrais','Técnica Ancestral']}
+};
+const CODIGO_CONDUTA = ['Dar o Exemplo','A César o que é de César','Proteção'];
+
+/* Ataques sugeridos por Poder */
+const ATQ_PODER = {
+  'Artes Marciais':{n:'Golpe desarmado',atq:'pre',dano:'pot',tipo:'Físico'},
+  'Armas Brancas':{n:'Golpe com arma branca',atq:'pre',dano:'pot',tipo:'Físico'},
+  'Atirador':{n:'Disparo de arma à distância',atq:'pre',dano:'',tipo:'Físico'},
+  'Superforça':{n:'Golpe de Superforça',atq:'pre',dano:'pot',tipo:'Físico'},
+  'Disparo Energético':{n:'Disparo Energético',atq:'pre',dano:'esp',tipo:'Energético'},
+  'Feitiçaria':{n:'Feitiço',atq:'pre',dano:'esp',tipo:'Mágico'},
+  'Artes Ocultas':{n:'Feitiço de Artes Ocultas',atq:'pre',dano:'esp',tipo:'Mágico'},
+  'Pacto das Trevas':{n:'Golpe das Trevas',atq:'pre',dano:'esp',tipo:'Mágico'},
+  'Eletrocinese':{n:'Descarga elétrica',atq:'pre',dano:'',tipo:'Elemental'},
+  'Criocinese':{n:'Rajada de gelo',atq:'pre',dano:'',tipo:'Elemental'},
+  'Hidrocinese':{n:'Jato d’água',atq:'pre',dano:'',tipo:'Elemental'},
+  'Fotocinese':{n:'Raio de luz',atq:'pre',dano:'',tipo:'Energético'},
+  'Radiocinese':{n:'Descarga radiante',atq:'pre',dano:'',tipo:'Energético'},
+  'Aquamancia':{n:'Projétil aquático',atq:'pre',dano:'esp',tipo:'Elemental'},
+  'O Verde':{n:'Golpe de O Verde',atq:'pre',dano:'esp',tipo:'Energético'}
+};
+
+/* ==============================================================
+   ESTADO
+   ============================================================== */
+const KEY = 'jlurpg-ficha-v2';
+const ABAS = [['resumo','Resumo da ficha'],['ident','Identidade'],['atr','Atributos & PAX'],['pod','Poderes & Técnicas'],['saber','Conhecimentos & Traços'],['eq','Equipamento'],['arq','Arquétipo & Limitações'],['combate','Combate'],['estado','Estado'],['arquivo','Arquivo / TXT']];
+let ABA = 'ident';
+let NOVA_PEND = false;
+let NP_WIZ = null;
+let F = novaFicha();
+let uidSeq = 1;
+const uid = ()=>'u'+Date.now().toString(36)+(uidSeq++);
+
+function ataqueBase(){
+  return {id:'desarmado',ref:'desarmado',nome:'Ataque desarmado',origem:'Padrão',atrAtq:'pre',bonusAtq:0,atrDano:'pot',bonusDano:0,tipo:'Físico',det:0};
+}
+function novaFicha(){
+  return {
+    cfg:{bloquear:true,ignorarPax:false},
+    ident:{personagem:'',heroi:'',jogador:'',identidade:'Secreta',tier:'D',origem:'Humano',arquetipo:''},
+    atr:{agi:0,pot:0,men:0,pre:0,res:0,esp:0},
+    atrBonus:{agi:0,pot:0,men:0,pre:0,res:0,esp:0},
+    detExtra:0,
+    bonus:{def:0,ini:0,rd:0,det:0},
+    pax:{ganhos:[]},
+    poderes:[],
+    conhecimentos:[],
+    tracos:[],
+    equipamentos:[],
+    habilidades:[],
+    limitacoes:[],
+    complicacao:{ativa:false,titulo:'',descricao:''},
+    complicacoesFixas:{},
+    ataques:[ataqueBase()],
+    estado:{detAtual:null,cansado:false,ferido:false,ko:false,pr:0,obs:''},
+    anotacoes:''
+  };
+}
+function carregarLocal(){
+  try{
+    const raw = localStorage.getItem(KEY); if(!raw) return;
+    const o = JSON.parse(raw); const b = novaFicha();
+    F = Object.assign(b,o,{
+      cfg:Object.assign(b.cfg,o.cfg||{}), complicacao:Object.assign({},b.complicacao,{ativa:!!(o.complicacao?.titulo||o.complicacao?.descricao)},o.complicacao||{}), complicacoesFixas:Object.assign(b.complicacoesFixas,o.complicacoesFixas||{}), ident:Object.assign(b.ident,o.ident||{}),
+      poderes:(o.poderes||[]).map(p=>Object.assign({reducao:0,gratisExtras:0,origemGratisAplicada:[]},p)), conhecimentos:(o.conhecimentos||[]).map(c=>Object.assign({reducao:0},c)),
+      atr:Object.assign(b.atr,o.atr||{}), atrBonus:Object.assign(b.atrBonus,o.atrBonus||{}),
+      bonus:Object.assign(b.bonus,o.bonus||{}), pax:Object.assign(b.pax,o.pax||{}),
+      estado:Object.assign(b.estado,o.estado||{})
+    });
+  }catch(e){ /* rascunho inválido: ignora */ }
+}
+function salvarLocal(){ try{ localStorage.setItem(KEY, JSON.stringify(F)); }catch(e){} }
+
+/* ==============================================================
+   UTILITÁRIOS
+   ============================================================== */
+const $ = (s,r=document)=>r.querySelector(s);
+const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = (v,d=0)=>{const n=parseInt(v,10);return isNaN(n)?d:n;};
+const sgn = n=>(n>=0?'+':'')+n;
+const fmtLim = n=>n===Infinity?'sem limite':('+'+n);
+const opt = (lista,sel)=>lista.map(v=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(v)}</option>`).join('');
+const atrOpts = (sel)=>`<option value="">nenhum</option>${ATRS.map(a=>`<option value="${a.k}" ${a.k===sel?'selected':''}>${a.n}</option>`).join('')}`;
+const atrNome = k=>(ATRS.find(a=>a.k===k)||{n:'—'}).n;
+const atrKeyPorNome = n=>(ATRS.find(a=>a.n===n)||{}).k||'';
+function setPath(obj,path,val){
+  const ks = path.split('.'); let o = obj;
+  for(let i=0;i<ks.length-1;i++) o = o[ks[i]];
+  o[ks[ks.length-1]] = val;
+}
+function toast(msg, desfazer){
+  const t=$('#toast'); t.textContent=msg;
+  if(desfazer){ const b=document.createElement('button'); b.type='button'; b.textContent='Desfazer'; b.onclick=()=>{ desfazer(); t.classList.remove('show'); }; t.appendChild(b); }
+  t.classList.add('show');
+  clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),6000);
+}
+function slug(s){return String(s||'ficha').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'ficha';}
+
+/* ==============================================================
+   REGRAS
+   ============================================================== */
+const T = ()=>TIERS[F.ident.tier]||TIERS.D;
+const origem = ()=>ORIGENS[F.ident.origem]||{};
+function kitNomes(){
+  const o = origem(); const set = new Set();
+  (o.kit||[]).forEach(n=>{
+    if(n==='Treinamento Marcial') ['Artes Marciais','Armas Brancas','Atirador'].forEach(x=>set.add(x));
+    else if(['Tecnologia','Artefato','Magia'].includes(n)) CATALOGO.filter(c=>c.cat===n).forEach(c=>set.add(c.nome));
+    else set.add(n);
+  });
+  return set;
+}
+// Poderes concedidos pela Origem (ex.: Velocista recebe Força de Aceleração no Grau 1).
+// Só adiciona o que falta; quem remove um Poder concedido é o jogador (✕).
+function aplicaOrigem(){
+  (origem().concede||[]).forEach(c=>{
+    const chave = F.ident.origem+':'+c.nome;
+    let existente = F.poderes.find(p=>p.nome===c.nome);
+    if(existente){
+      existente.grau = Math.max(num(existente.grau,1), num(c.grau,1));
+      existente.origemGratisAplicada = existente.origemGratisAplicada || [];
+      if(c.gratis && !existente.origemGratisAplicada.includes(chave)){
+        if(existente.gratis) existente.gratisExtras = num(existente.gratisExtras,0)+1;
+        else existente.gratis = true;
+        existente.origemGratisAplicada.push(chave);
+      }
+      return;
+    }
+    const cat = CATALOGO.find(x=>x.nome===c.nome);
+    F.poderes.push({nome:c.nome, cat:cat?cat.cat:'Superpoder', custo:cat?cat.custo:0, grau:c.grau||1, gratis:!!c.gratis, gratisExtras:0, origemGratisAplicada:c.gratis?[chave]:[], reducao:0, limPoder:false, tecnicas:[], extras:[]});
+  });
+  sincronizaAtaques();
+}
+function isKit(p){
+  const o = origem();
+  if(o.kitAll) return true;
+  if(o.kitCats && o.kitCats.includes(p.cat)) return p.nome!=='Força de Aceleração';
+  return kitNomes().has(p.nome);
+}
+function custoBaseGrau(p){
+  // Regra opcional: Limitação de Poder reduz 1 PAX por Grau (mínimo 2)
+  return p.limPoder ? Math.max(2, p.custo-1) : p.custo;
+}
+function custoPoderGrau(p,g){
+  const mult = isKit(p)?1:2;
+  const pagos = Math.max(0, g - (p.gratis?1:0) - Math.max(0,num(p.gratisExtras,0)));
+  return pagos * Math.max(0, custoBaseGrau(p) - Math.max(0,num(p.reducao,0))) * mult;
+}
+function armaduraEquipada(){
+  return F.equipamentos.find(x=>x.tipo==='armadura' && x.equipado) || null;
+}
+function attrEff(k){
+  const arm = armaduraEquipada();
+  return (F.atr[k]||0) + (F.atrBonus[k]||0) + (k==='agi' && arm && arm.agi ? arm.agi : 0);
+}
+function custoAtr(v){ return Math.round(v/3) * (F.ident.tier==='S'?10:5); }
+function custoEq(e){ return (e.base||0) + ((MATERIAIS[e.material]||{}).custo||0); }
+function paxTotal(){ return T().pax + F.pax.ganhos.reduce((s,g)=>s+num(g.valor),0); }
+function custoTotal(){
+  let c = 0;
+  ATRS.forEach(a=>c+=custoAtr(F.atr[a.k]||0));
+  c += F.detExtra*2;
+  F.poderes.forEach(p=>{ c+=custoPoderGrau(p,p.grau); c+=(p.extras||[]).length*CUSTO_TECNICA_EXTRA; });
+  F.conhecimentos.forEach(x=>{ if(!x.gratis) c+=Math.max(0,num(x.custo,4)-Math.max(0,num(x.reducao,0))); });
+  F.tracos.forEach(x=>{ if(!x.gratis) c+=num(x.custo,4); });
+  F.equipamentos.forEach(e=>c+=custoEq(e));
+  return c;
+}
+function paxDisponivel(){ return paxTotal() - custoTotal(); }
+function pode(delta){ return F.cfg.ignorarPax || custoTotal() + delta <= paxTotal(); }
+function detMax(){ return T().det + attrEff('res') + attrEff('esp') + F.detExtra + num(F.bonus.det,0); }
+function defesa(){ const a=armaduraEquipada(); return T().def + F.bonus.def + (a&&a.def?a.def:0); }
+function iniciativa(){ return 10 + attrEff('agi') + F.bonus.ini; }
+function rdTotal(){ const a=armaduraEquipada(); return F.bonus.rd + (a&&a.rd?a.rd:0); }
+
+/* Técnicas: slots = 2 no Grau 1 e +1 a cada Grau seguinte (Sentidos: 1 por Grau) */
+/* Sentidos Aprimorados: cada Grau permite uma escolha (como as técnicas de Treinamento). */
+const SENTIDOS_OPC = {
+  'Visão Especial':[
+    {g:1,n:'Visão de Raio X',t:'Ativa',ac:'1 Determinação',d:'Enxerga através de paredes, portas e contêineres, revelando estruturas internas, fiação, pontos fracos e pessoas escondidas.'},
+    {g:1,n:'Visão Térmica',t:'Ativa',ac:'1 Determinação',d:'Vê o calor de seres vivos através de fumaça, camuflagem ou escuridão, rastreia pegadas pelo calor residual e identifica máquinas em funcionamento.'},
+    {g:1,n:'Visão Microscópica',t:'Ativa',ac:'1 Determinação',d:'Amplia a visão a níveis celulares, para analisar fibras, ler microcircuitos e identificar a composição de resíduos.'},
+    {g:1,n:'Visão Noturna',t:'Ativa',ac:'1 Determinação',d:'Os olhos captam e amplificam qualquer fonte de luz, e a noite mais escura parece tão clara quanto o dia.'}
+  ],
+  'Audição Especial':[
+    {g:1,n:'Audição Seletiva',t:'Ativa',ac:'1 Determinação',d:'Isola um som específico em meio a ruído, como um batimento cardíaco na multidão, com Vantagem para perceber detalhes sonoros ou rastrear em lugares barulhentos.'},
+    {g:1,n:'Sonar',t:'Ativa',ac:'1 Determinação',d:'Emite sons, inclusive inaudíveis, e mapeia o ambiente pelo eco: percebe criaturas invisíveis e o espaço de uma Zona mesmo cego.'},
+    {g:1,n:'Percepção de Frequências',t:'Ativa',ac:'1 Determinação',d:'Capta infrassons e ultrassons, detectando comunicações de rádio, motores silenciosos e tensões estruturais antes de um colapso.'},
+    {g:1,n:'Detecção de Mentiras',t:'Ativa',ac:'1 Determinação',d:'Percebe mudanças mínimas nos batimentos, na respiração e no tom de voz de quem mente, com Vantagem para detectar mentiras ou coerção.'}
+  ],
+  'Olfato Especial':[
+    {g:1,n:'Faro Rastreador',t:'Ativa',ac:'1 Determinação',d:'Depois de sentir o cheiro de um alvo, rastreia-o por longas distâncias, mesmo com dias de idade, com Vantagem em Investigação ou Sobrevivência.'},
+    {g:1,n:'Análise Química',t:'Ativa',ac:'1 Determinação',d:'Identifica os componentes de um composto pelo cheiro, como veneno em uma bebida ou os ingredientes de uma explosão.'},
+    {g:1,n:'Percepção Empática',t:'Ativa',ac:'1 Determinação',d:'Sente as mudanças químicas causadas por emoções fortes, com Vantagem para acalmar, intimidar ou perceber as intenções de alguém.'},
+    {g:1,n:'Memória Olfativa',t:'Ativa',ac:'1 Determinação',d:'Memoriza um cheiro importante e, ao senti-lo de novo, recorda o contexto e o local em que o sentiu pela primeira vez.'}
+  ]
+};
+Object.keys(SENTIDOS_OPC).forEach(n=>{ TECNICAS[n]=SENTIDOS_OPC[n]; });
+const ehTreinamento = nome => !!TECNICAS[nome];
+const slotsTecnica = p => SENTIDOS_OPC[p.nome] ? p.grau : (p.grau>=1 ? 2 + (p.grau-1) : 0);
+function acharTecnica(poderNome,tecNome){ return (TECNICAS[poderNome]||[]).find(t=>t.n===tecNome); }
+
+function checarTecnicas(i){
+  const p = F.poderes[i]; if(!ehTreinamento(p.nome)) return null;
+  const sl = slotsTecnica(p);
+  const lista = p.tecnicas||[];
+  if(lista.length > sl) return `Técnicas escolhidas (${lista.length}) acima do que o Grau permite (${sl}).`;
+  for(const n of lista){
+    const t = acharTecnica(p.nome,n);
+    if(!t) return `Técnica desconhecida: ${n}.`;
+    if(t.g > p.grau) return `${n} é de Grau ${t.g}, acima do Grau ${p.grau} do Poder.`;
+  }
+  const g1Passivas = lista.filter(n=>{const t=acharTecnica(p.nome,n);return t&&t.g===1&&t.t==='Passiva';}).length;
+  if(g1Passivas>1) return 'No Grau 1, só uma técnica pode ser Passiva.';
+  for(const n of (p.extras||[])){
+    const t = acharTecnica(p.nome,n);
+    if(!t || t.g > p.grau) return `Técnica extra ${n} acima do Grau do Poder.`;
+  }
+  return null;
+}
+
+/* Regras de Grau por Poder (sem PAX). */
+function checarPoderRegras(i,g){
+  const p = F.poderes[i]; const t = T(); const o = origem(); const L = t.limPoder;
+  if(o.soKit && !isKit(p)) return 'Esta Origem não pode comprar Poderes fora do Kit.';
+  if(L===Infinity) return o.teto && g>o.teto ? `Limite da Origem: Grau máximo ${o.teto}.` : null;
+  let cap;
+  if(o.unicoTopo){
+    const outroNoTopo = F.poderes.some((q,j)=>j!==i && q.grau>=L);
+    cap = outroNoTopo ? L-1 : L;
+    if(!isKit(p)) cap = Math.min(cap, L-1);
+  } else {
+    cap = isKit(p) ? L : L-1;
+  }
+  if(o.teto) cap = Math.min(cap, o.teto);
+  if(g>cap){
+    if(o.unicoTopo && cap===L-1 && F.poderes.some((q,j)=>j!==i && q.grau>=L)) return 'Metahumano: só um Poder pode estar no Grau máximo do Tier.';
+    return cap===L ? `Grau máximo do Tier ${t.nome}: ${L}.` : `Poder fora do Kit: Grau máximo ${cap} (um Grau abaixo do Tier).`;
+  }
+  return null;
+}
+function erroPoder(i,g){
+  const m = checarPoderRegras(i,g); if(m) return m;
+  const p = F.poderes[i];
+  const delta = custoPoderGrau(p,g) - custoPoderGrau(p,p.grau);
+  if(delta>0 && !pode(delta)) return 'PAX insuficiente para este Grau.';
+  return null;
+}
+function erroAtr(k,nv){
+  if(nv>T().limAtr) return `Limite de Atributo do Tier ${T().nome}: +${T().limAtr}. Para ir além, use Bônus de Poderes/Itens.`;
+  const d = custoAtr(nv) - custoAtr(F.atr[k]||0);
+  if(d>0 && !pode(d)) return 'PAX insuficiente para esta compra.';
+  return null;
+}
+function violacoes(){
+  const v = [];
+  ATRS.forEach(a=>{ if((F.atr[a.k]||0) > T().limAtr) v.push(`${a.n} acima do limite do Tier (+${T().limAtr}).`); });
+  F.poderes.forEach((p,i)=>{
+    const m = checarPoderRegras(i,p.grau); if(m) v.push(`${p.nome}: ${m}`);
+    const mt = checarTecnicas(i); if(mt) v.push(`${p.nome}: ${mt}`);
+  });
+  const habOficiais=F.habilidades.filter(h=>!h.personalizada).length;
+  if(habOficiais > T().hab) v.push(`Habilidades de Arquétipo: ${habOficiais} de ${T().hab} permitidas no Tier ${F.ident.tier}.`);
+  if(custoTotal() > paxTotal() && !F.cfg.ignorarPax) v.push(`PAX gastos (${custoTotal()}) acima do disponível (${paxTotal()}).`);
+  if(F.estado.detAtual!=null && F.estado.detAtual > detMax()) v.push(`Determinação atual (${F.estado.detAtual}) acima do máximo (${detMax()}).`);
+  if(F.equipamentos.filter(e=>e.tipo==='armadura'&&e.equipado).length>1) v.push('Só uma Armadura pode ser vestida por vez.');
+  return v;
+}
+
+/* ==============================================================
+   AÇÕES DE COMPRA
+   ============================================================== */
+function recusa(msg){ if(F.cfg.bloquear){ toast(msg); return true; } return false; }
+function mudaAtr(k,d){
+  const cur = F.atr[k]||0; const nv = cur + 3*d;
+  if(nv<0) return;
+  if(d>0){ const e = erroAtr(k,nv); if(e && recusa(e)) return; }
+  F.atr[k] = nv; afterChange();
+}
+function mudaDet(d){
+  const nv = F.detExtra + d; if(nv<0) return;
+  if(d>0 && !pode(2) && recusa('PAX insuficiente para +1 de Determinação.')) return;
+  F.detExtra = nv; afterChange();
+}
+function sincronizaAtaques(){
+  // Ataques ligados a Poderes de treinamento/ataque: criam linha se o Poder tem Grau 1+ e a linha não existe.
+  F.poderes.forEach(p=>{
+    const t = ATQ_PODER[p.nome]; if(!t || p.grau<1) return;
+    const ref = 'poder:'+p.nome;
+    if(!F.ataques.some(a=>a.ref===ref)) F.ataques.push({id:uid(),ref,nome:t.n,origem:'Poder: '+p.nome,atrAtq:t.atq,bonusAtq:0,atrDano:t.dano,bonusDano:0,tipo:t.tipo,det:0});
+  });
+}
+function addPoder(nome,cat,custo){
+  if(!nome){ toast('Escolha ou digite um Poder.'); return; }
+  if(F.poderes.some(p=>p.nome.toLowerCase()===nome.toLowerCase())){ toast('Este Poder já está na ficha.'); return; }
+  const p = {nome,cat,custo:num(custo,0),grau:0,gratis:false,gratisExtras:0,origemGratisAplicada:[],reducao:0,limPoder:false,tecnicas:[]};
+  if(origem().soKit && !isKit(p) && recusa('Esta Origem não pode comprar Poderes fora do Kit.')) return;
+  F.poderes.push(p);
+  const idx = F.poderes.length-1;
+  const m = erroPoder(idx,1);
+  if(m && recusa(m)){ F.poderes.pop(); return; }
+  p.grau = 1;
+  sincronizaAtaques();
+  afterChange();
+}
+function mudaGrau(i,d){
+  const p = F.poderes[i]; const ng = p.grau + d;
+  if(ng<1){ toast('Para remover o Poder, use o X.'); return; }
+  if(d>0){ const m = erroPoder(i,ng); if(m && recusa(m)) return; }
+  p.grau = ng; sincronizaAtaques(); afterChange();
+}
+function addTecnica(i,nome,extra){
+  const p = F.poderes[i]; const t = acharTecnica(p.nome,nome); if(!t) return;
+  if(extra && SENTIDOS_OPC[p.nome]){ toast('Sentidos não têm técnica extra: cada Grau permite uma escolha.'); return; }
+  if(t.g > p.grau){ toast(`Esta técnica é de Grau ${t.g}. Suba o Grau do Poder.`); return; }
+  if(extra){
+    if(!pode(CUSTO_TECNICA_EXTRA) && recusa('PAX insuficiente para técnica extra (3 PAX).')) return;
+    p.extras = p.extras||[]; p.extras.push(nome);
+  } else {
+    if(!t.multi && (p.tecnicas||[]).includes(nome)){ toast('Você já tem esta técnica.'); return; }
+    if((p.tecnicas||[]).length+1 > slotsTecnica(p)){ toast('Sem vagas de técnica neste Grau. Use “técnica extra” (3 PAX).'); return; }
+    p.tecnicas = p.tecnicas||[]; p.tecnicas.push(nome);
+    const m = checarTecnicas(i);
+    if(m && recusa(m)){ p.tecnicas.pop(); return; }
+  }
+  afterChange();
+}
+function addHab(nome){
+  nome = (nome||'').trim(); if(!nome){ toast('Escolha uma Habilidade do Arquétipo.'); return; }
+  if(F.habilidades.some(h=>h.nome===nome)){ toast('Esta Habilidade já está na ficha.'); return; }
+  const oficiais = F.habilidades.filter(h=>!h.personalizada).length;
+  if(oficiais+1 > T().hab && recusa(`Limite de Habilidades do Tier ${F.ident.tier}: ${T().hab}.`)) return;
+  F.habilidades.push({nome,arq:F.ident.arquetipo||'',personalizada:false});
+  afterChange();
+}
+function addOutraHabilidade(nome){
+  nome = (nome||'').trim(); if(!nome){ toast('Escreva o nome do elemento que deseja adicionar.'); return; }
+  if(F.habilidades.some(h=>h.nome.toLowerCase()===nome.toLowerCase())){ toast('Este elemento já está na ficha.'); return; }
+  F.habilidades.push({nome,arq:'',personalizada:true});
+  afterChange();
+}
+function afterChange(){ salvarLocal(); render(); }
+
+/* ==============================================================
+   ATAQUES
+   ============================================================== */
+function atqTeste(a){ return T().atq + (a.atrAtq?attrEff(a.atrAtq):0) + num(a.bonusAtq); }
+function atqDano(a){
+  const b = (a.atrDano?attrEff(a.atrDano):0) + num(a.bonusDano);
+  return T().dado + (b?sgn(b):'');
+}
+
+/* ==============================================================
+   RENDER
+   ============================================================== */
+function renderHeader(){
+  $('#hdr-heroi').textContent = F.ident.heroi || F.ident.personagem || 'Novo herói';
+  $('#hdr-tier').innerHTML = `<span class="chip tier" style="background:${T().cor}">Tier ${F.ident.tier} · ${esc(T().nome)}</span>`;
+  const disp = paxDisponivel();
+  const el = $('#pax-disp'); el.textContent = disp; el.classList.toggle('neg', disp<0);
+  $('#pax-gasto').textContent = custoTotal();
+  $('#pax-total').textContent = paxTotal();
+  const v = violacoes();
+  $('#avisos').innerHTML = v.length ? `<div class="aviso ${F.cfg.bloquear?'':'warn'}"><b>${F.cfg.bloquear?'Fora das regras:':'Atenção (limites desligados):'}</b><ul>${v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
+}
+function renderTabs(){
+  $('#tabs').innerHTML = ABAS.map(([id,n])=>`<button class="${ABA===id?'on':'sec'}" data-act="tab" data-v="${id}">${n}</button>`).join('');
+}
+function render(){
+  renderHeader(); renderTabs();
+  const map = {resumo:htmlResumo,ident:htmlIdent,atr:htmlAtributos,pod:htmlPoderes,saber:htmlSaber,eq:htmlEquip,arq:htmlArquetipo,combate:htmlCombate,estado:htmlEstado,arquivo:htmlArquivo};
+  $('#main').innerHTML = map[ABA]();
+  document.querySelectorAll('button.x').forEach(b=>{ if(!b.hasAttribute('aria-label')) b.setAttribute('aria-label','Remover'); if(!b.title) b.title='Remover'; });
+}
+
+function htmlResumo(){
+  const id=F.ident;
+  const powers=F.poderes.map(p=>`<div class="sheet-item"><b>${esc(p.nome)}</b><span>Grau ${num(p.grau,1)}${p.gratis?' · 1º grau grátis':''}${num(p.gratisExtras,0)?` · ${num(p.gratisExtras)} graduação(ões) grátis adicional(is)`:''}</span>${(p.tecnicas||[]).length?`<small>Técnicas: ${p.tecnicas.map(esc).join(', ')}</small>`:''}${(p.extras||[]).length?`<small>Técnicas extras: ${p.extras.map(esc).join(', ')}</small>`:''}</div>`).join('')||'<p class="mut">Nenhum poder registrado.</p>';
+  const know=F.conhecimentos.map(c=>`<div class="sheet-item"><b>${esc(c.nome)}</b><span>${c.gratis?'Gratuito':`${Math.max(0,num(c.custo,4)-num(c.reducao,0))} PAX`}</span></div>`).join('')||'<p class="mut">Nenhum conhecimento registrado.</p>';
+  const traits=F.tracos.map(t=>`<div class="sheet-item"><b>${esc(t.nome)}</b><span>${esc(t.cat||'')}${t.gratis?' · Gratuito':''}</span></div>`).join('')||'<p class="mut">Nenhum traço registrado.</p>';
+  const equip=F.equipamentos.map(e=>`<div class="sheet-item"><b>${esc(e.nome)}</b><span>${esc(TIPO_NOME[e.tipo]||e.tipo)}${e.equipado?' · Vestida':''}</span></div>`).join('')||'<p class="mut">Nenhum equipamento registrado.</p>';
+  const hab=F.habilidades.map(h=>`<span class="sheet-chip">${esc(h.nome)}</span>`).join('')||'<span class="mut">Nenhuma habilidade registrada.</span>';
+  const fraquezasFixas=complicacoesFixasAtuais().map(l=>`<div class="sheet-item"><b>${esc(l.nome)}</b><span>${esc(l.tipo)}</span><small>${esc(l.descricao)}</small>${F.complicacoesFixas[l.chave]?`<small>Detalhes: ${esc(F.complicacoesFixas[l.chave])}</small>`:''}</div>`);
+  const fraquezasEscolhidas=F.limitacoes.map(l=>`<div class="sheet-item"><b>${esc(l.nome)}</b><span>${esc(l.tipo||'Fraqueza adicional')}</span>${l.obs?`<small>${esc(l.obs)}</small>`:''}</div>`);
+  const fraquezas=[...fraquezasFixas,...fraquezasEscolhidas].join('')||'<p class="mut">Nenhuma fraqueza registrada.</p>';
+  const attacks=F.ataques.map(a=>`<div class="sheet-item"><b>${esc(a.nome)}</b><span>Teste ${sgn(atqTeste(a))} · Dano ${esc(atqDano(a))} · ${esc(a.tipo||'Físico')}${num(a.det)?` · ${num(a.det)} Determinação`:''}</span></div>`).join('')||'<p class="mut">Nenhum ataque registrado.</p>';
+  const combateStats=`<div class="sheet-combat-stats"><div><small>Ataque (Tier)</small><b>${sgn(T().atq)}</b></div><div><small>Dano (Tier)</small><b>${T().dado}</b></div></div>`;
+  const attrs=ATRS.map(a=>`<div class="sheet-attr"><small>${esc(a.n)}</small><b>${sgn(attrEff(a.k))}</b></div>`).join('');
+  const status=[F.estado.cansado?'Cansado':'',F.estado.ferido?'Ferido':'',F.estado.ko?'K.O.':''].filter(Boolean).join(' · ')||'Sem condições marcadas';
+  return `<section class="hero-sheet">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button class="sec peq" data-act="imprimir">Gerar imagem do resumo</button></div>
+    <div class="sheet-head"><div><div class="sheet-kicker">JUSTICE LEAGUE UNLIMITED RPG</div><h1>${esc(id.heroi||id.personagem||'Herói sem nome')}</h1><p>${esc(id.personagem||'Identidade civil não informada')} · ${esc(id.identidade||'Identidade não definida')}</p></div><div class="sheet-tier">TIER ${esc(id.tier)}<small>${esc(T().nome)}</small></div></div>
+    <div class="sheet-meta"><div><small>Jogador</small><b>${esc(id.jogador||'—')}</b></div><div><small>Origem</small><b>${esc(id.origem||'—')}</b></div><div><small>Arquétipo</small><b>${esc(id.arquetipo||'—')}</b></div></div>
+    <div class="sheet-stats sheet-stats-compact"><div><small>PAX total</small><b>${paxTotal()}</b></div><div><small>PAX livre</small><b>${paxDisponivel()}</b></div></div>
+    <div class="sheet-stats sheet-stats-combat"><div><small>Defesa</small><b>${defesa()}</b></div><div><small>RD</small><b>${rdTotal()}</b></div><div><small>Iniciativa</small><b>${iniciativa()}</b></div><div><small>Determinação</small><b>${F.estado.detAtual==null?detMax():F.estado.detAtual} / ${detMax()}</b></div></div>
+    <section class="sheet-section"><h2>Atributos</h2><div class="sheet-attrs">${attrs}</div></section>
+    <div class="sheet-columns"><section class="sheet-section"><h2>Poderes</h2>${powers}</section><section class="sheet-section"><h2>Conhecimentos</h2>${know}</section><section class="sheet-section"><h2>Traços</h2>${traits}</section><section class="sheet-section"><h2>Habilidades</h2><div>${hab}</div></section><section class="sheet-section"><h2>Equipamentos</h2>${equip}</section><section class="sheet-section"><h2>Fraquezas</h2>${fraquezas}</section></div>
+    <section class="sheet-section"><h2>Combate</h2>${combateStats}${attacks}</section>
+    <div class="sheet-footer"><b>Condições:</b> ${esc(status)} · <b>Pontos de Roteiro:</b> ${num(F.estado.pr)}<br>${F.estado.obs?esc(F.estado.obs):''}${F.anotacoes?`<p>${esc(F.anotacoes)}</p>`:''}</div>
+  </section>`;
+}
+
+function htmlIdent(){
+  const tabela = Object.entries(TIERS).map(([k,v])=>`<tr class="${k===F.ident.tier?'on':''}"><td>${k}</td><td>${esc(v.nome)}</td><td>${v.pax}${k==='S'?'+':''}</td><td>${v.det}</td><td>${v.def}</td><td>+${v.atq}</td><td>${v.dado}</td><td>${fmtLim(v.limAtr)}</td><td>${fmtLim(v.limPoder)}</td><td>${v.hab}</td></tr>`).join('');
+  const o = origem();
+  const kit = o.kitAll ? '<span class="chip kit">qualquer Poder</span>' : o.kitCats ? '<span class="chip kit">todos os Superpoderes (exceto Força de Aceleração)</span>' : (o.kit||[]).map(k=>`<span class="chip kit">${esc(k)}</span>`).join('');
+  const idNota = F.ident.identidade==='Pública'
+    ? 'Identidade Pública: todos sabem quem você é. Ações ligadas à fama e à imprensa ficam disponíveis.'
+    : 'Identidade Secreta: sua vida civil fica protegida. Ações de disfarce e sigilo ficam disponíveis.';
+  return `
+  <section class="card">
+    <h2>Identidade</h2>
+    <div class="grid2">
+      <label>Nome do personagem<input data-txt="ident.personagem" value="${esc(F.ident.personagem)}"></label>
+      <label>Nome do herói<input data-txt="ident.heroi" value="${esc(F.ident.heroi)}"></label>
+      <label>Jogador<input data-txt="ident.jogador" value="${esc(F.ident.jogador)}"></label>
+      <label>Tipo de identidade<select data-sel="ident.identidade">${opt(['Secreta','Pública'],F.ident.identidade)}</select></label>
+      <label>Tier<select data-sel="ident.tier">${Object.keys(TIERS).map(k=>`<option value="${k}" ${k===F.ident.tier?'selected':''}>${k} · ${esc(TIERS[k].nome)}</option>`).join('')}</select></label>
+      <label>Origem<select data-sel="ident.origem">${opt(ORIGEM_NOMES,F.ident.origem)}</select></label>
+      <label>Arquétipo<select data-sel="ident.arquetipo"><option value="">— escolher —</option>${opt(Object.keys(ARQUETIPOS),F.ident.arquetipo)}</select></label>
+    </div>
+    <p class="nota">${esc(idNota)}</p>
+  </section>
+  <section class="card">
+    <h2>Origem: ${esc(F.ident.origem)}</h2>
+    <div>${kit}</div>
+    <p class="nota">${esc(o.nota||'')}</p>
+  </section>
+  <section class="card">
+    <h2>Tabela do Tier</h2>
+    <div class="scroll"><table class="tab">
+      <tr><th>Tier</th><th>Nome</th><th>PAX</th><th>Determinação</th><th>Defesa</th><th>Ataque</th><th>Dano</th><th>Lim. Atributo</th><th>Lim. Grau</th><th>Habilidades</th></tr>
+      ${tabela}
+    </table></div>
+    <p class="nota">Mudar o Tier não bloqueia nada: os limites são recalculados e as violações aparecem no topo.</p>
+  </section>`;
+}
+
+function htmlAtributos(){
+  const linhas = ATRS.map(a=>{
+    const v = F.atr[a.k]||0;
+    return `<div class="linha">
+      <div class="nome">${a.n}<div class="sub">${esc(a.uso)}</div></div>
+      <div class="stepper">
+        <button class="sec peq" data-act="atr" data-k="${a.k}" data-d="-1" ${v<=0?'disabled':''}>−3</button>
+        <span class="num">${sgn(v)}</span>
+        <button class="peq" data-act="atr" data-k="${a.k}" data-d="1">+3</button>
+      </div>
+      <label class="inl">bônus poderes/itens <input type="number" data-num="atrBonus.${a.k}" value="${F.atrBonus[a.k]||0}" style="width:70px"></label>
+      <div class="sub">Efetivo: <b>${sgn(attrEff(a.k))}</b></div>
+      <div class="sub">Custo: ${custoAtr(v)} PAX · limite ${fmtLim(T().limAtr)}</div>
+    </div>`;
+  }).join('');
+  const ganhos = F.pax.ganhos.map((g,i)=>`<div class="linha"><div class="nome">${esc(g.motivo)}</div><div>+${num(g.valor)} PAX</div><button class="x" data-act="ganho-del" data-i="${i}">✕</button></div>`).join('') || '<p class="mut">Nenhum ganho registrado.</p>';
+  return `
+  <section class="card">
+    <h2>Atributos</h2>
+    <p class="nota">Compra em passos de +3 (5 PAX por passo; no Tier S, 10 PAX por passo). O campo “bônus poderes/itens” soma ao valor efetivo sem contar no limite de compra nem no PAX (ex.: Superforça).</p>
+    ${linhas}
+  </section>
+  <section class="card">
+    <h2>Determinação extra</h2>
+    <div class="linha">
+      <div class="nome">Determinação comprada</div>
+      <div class="stepper">
+        <button class="sec peq" data-act="det" data-d="-1" ${F.detExtra<=0?'disabled':''}>−1</button>
+        <span class="num">${F.detExtra}</span>
+        <button class="peq" data-act="det" data-d="1">+1</button>
+      </div>
+      <div class="sub">2 PAX por ponto · Determinação máxima: <b>${detMax()}</b></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Ganhos de PAX</h2>
+    ${ganhos}
+    <div class="grid2" style="margin-top:10px">
+      <label>Motivo<input id="pg-motivo" placeholder="Ex.: Sessão 3"></label>
+      <label>PAX<input id="pg-valor" type="number" min="0" value="5"></label>
+    </div>
+    <div style="margin-top:10px"><button data-act="ganho-add">Registrar ganho</button></div>
+  </section>`;
+}
+
+function htmlTecnicasDoPoder(p,i){
+  if(!ehTreinamento(p.nome)) return '';
+  const sl = slotsTecnica(p); const usados = (p.tecnicas||[]).length;
+  const escolhidas = (p.tecnicas||[]).map((n,j)=>{ const t=acharTecnica(p.nome,n); return `<span class="chip ok2">${esc(n)} · G${t?t.g:'?'} · ${t?t.t:''} <button class="x" data-act="tec-del" data-i="${i}" data-j="${j}" style="margin-left:4px">✕</button></span>`; }).join('') || '<span class="mut">Nenhuma técnica escolhida.</span>';
+  const extras = (p.extras||[]).map((n,j)=>`<span class="chip">${esc(n)} (extra 3 PAX) <button class="x" data-act="tec-extra-del" data-i="${i}" data-j="${j}" style="margin-left:4px">✕</button></span>`).join('');
+  const lista = (TECNICAS[p.nome]||[]).map(t=>{
+    const tem = (p.tecnicas||[]).includes(t.n) || (p.extras||[]).includes(t.n);
+    const acima = t.g > p.grau;
+    const vagas = usados < sl;
+    return `<details><summary>G${t.g} · ${esc(t.n)} <span class="mut">${t.t}${t.ac?' · '+esc(t.ac):''}${t.multi?' · pode repetir':''}</span>${tem && !t.multi?'<span class="chip kit">na ficha</span>':''}</summary>
+      <p>${esc(t.d)}</p>
+      ${t.t!=='Passiva' ? `<p class="mut">Ativação do Grau: ${CUSTO_TECNICA_ATIVACAO[t.g]}.</p>`:''}
+      <div class="acoes">
+        <button class="peq" data-act="tec-add" data-i="${i}" data-n="${esc(t.n)}" ${(acima||!vagas||(tem&&!t.multi))?'disabled':''}>+ escolher (usa vaga)</button>
+        ${SENTIDOS_OPC[p.nome]?'':`<button class="sec peq" data-act="tec-add-extra" data-i="${i}" data-n="${esc(t.n)}" ${(acima||(tem&&!t.multi))?'disabled':''}>+ extra (3 PAX)</button>`}
+        ${acima?'<span class="neg">Suba o Grau do Poder para liberar.</span>':''}
+      </div>
+    </details>`;
+  }).join('');
+  return `
+  <div style="margin-top:8px">
+    <h3>Técnicas · vagas: ${usados}/${sl}</h3>
+    <div>${escolhidas}</div>
+    <div>${extras}</div>
+    <details open><summary>Todas as técnicas de ${esc(p.nome)}</summary>${lista}</details>
+    <p class="nota">Técnica extra: 3 PAX cada, até o Grau do Poder (Treinamento Adicional). Uma técnica de G1 só pode ser Passiva em uma das duas vagas iniciais.</p>
+  </div>`;
+}
+
+function htmlPoderes(){
+  const linhas = F.poderes.map((p,i)=>{
+    const kit = isKit(p);
+    return `<div class="linha" style="display:block">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <div class="nome">${esc(p.nome)} ${kit?'<span class="chip kit">Kit</span>':'<span class="chip">fora do Kit ×2</span>'}<div class="sub">${esc(p.cat)} · ${custoBaseGrau(p)} PAX/Grau${p.limPoder?' (com Limitação)':''}${(p.gratis?1:0)+num(p.gratisExtras,0)>0?' · '+((p.gratis?1:0)+num(p.gratisExtras,0))+' graduação(ões) grátis':''}</div></div>
+        <div class="stepper">
+          <button class="sec peq" data-act="pod-grau" data-i="${i}" data-d="-1">−</button>
+          <span class="num">G${p.grau}</span>
+          <button class="peq" data-act="pod-grau" data-i="${i}" data-d="1">+</button>
+        </div>
+        <label class="inl"><input type="checkbox" data-chk="poderes.${i}.gratis" ${p.gratis?'checked':''}> 1º Grau gratuito</label>
+        <label class="inl"><input type="checkbox" data-chk="poderes.${i}.limPoder" ${p.limPoder?'checked':''}> Limitação de Poder (−1 PAX/Grau)</label>
+        <label class="inl">Redução adicional <input type="number" min="0" max="99" data-num="poderes.${i}.reducao" value="${num(p.reducao,0)}" style="width:62px"> PAX/Grau</label>
+        <div class="sub">Custo: <b>${custoPoderGrau(p,p.grau)+(p.extras||[]).length*CUSTO_TECNICA_EXTRA}</b> PAX</div>
+        <button class="x" data-act="pod-del" data-i="${i}" title="Remover">✕</button>
+      </div>
+      ${htmlTecnicasDoPoder(p,i)}
+    </div>`;
+  }).join('') || '<p class="mut">Nenhum Poder ainda.</p>';
+  const kitSug = [...kitNomes()].filter(n=>!F.poderes.some(p=>p.nome===n));
+  const cats = CATS_PODER.map(c=>`<optgroup label="${esc(c)}">${CATALOGO.filter(x=>x.cat===c).map(x=>`<option value="${esc(x.nome)}">${esc(x.nome)} (${x.custo}/G)</option>`).join('')}</optgroup>`).join('');
+  return `
+  <section class="card">
+    <h2>Poderes</h2>
+    ${linhas}
+  </section>
+  <section class="card">
+    <h2>Kit da Origem</h2>
+    <div>${kitSug.map(n=>`<button type="button" class="chip kit acao" data-act="pod-kit" data-nome="${esc(n)}">+ ${esc(n)}</button>`).join('') || '<span class="mut">Todos os Poderes do Kit já estão na ficha.</span>'}</div>
+  </section>
+  ${origem().escolhaGratis?`<section class="card">
+    <h2>Escolha da Origem</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:8px"><label>Poder com Grau 1 gratuito<select id="oe-sel">${origem().escolhaGratis.map(n=>`<option>${esc(n)}</option>`).join('')}</select></label><button data-act="orig-escolha">Adicionar com Grau 1 grátis</button></div>
+  </section>`:''}
+  <section class="card">
+    <h2>Adicionar Poder</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
+      <label style="flex:1 1 260px">Da lista<select id="np-sel"><option value="">— escolha —</option>${cats}</select></label>
+      <button data-act="pod-add">Adicionar</button>
+      <button class="sec" data-act="pod-add-free">Adicionar com Grau 1 grátis</button>
+    </div>
+    <div style="margin-top:12px"><button class="sec" data-act="np-iniciar">+ Criar poder customizado</button></div>
+    ${htmlWizardPoder()}
+  </section>`;
+}
+
+/* Criação de poder customizado, passo a passo */
+function htmlWizardPoder(){
+  const w = NP_WIZ; if(!w) return '';
+  const resumo = [
+    w.passo>1 ? `<div class="sub">Nome: <b>${esc(w.nome)}</b></div>` : '',
+    w.passo>2 ? `<div class="sub">Categoria: <b>${esc(w.cat)}</b></div>` : '',
+    w.passo>3 ? `<div class="sub">Custo por Grau: <b>${num(w.custo,0)} PAX</b>${w.gratis?' · 1º Grau gratuito':''}</div>` : ''
+  ].join('');
+  const campo = [
+    `<label>Nome do Poder<input id="npw-nome" value="${esc(w.nome||'')}" placeholder="Ex.: Telecinese"></label>`,
+    `<label>Categoria<select id="npw-cat">${opt(CATS_PODER, w.cat||'Superpoder')}</select></label>`,
+    `<label>Custo por Grau (PAX)<input id="npw-custo" type="number" min="0" value="${num(w.custo,3)}"></label>
+     <label class="inl" style="margin-top:8px"><input type="checkbox" id="npw-gratis" ${w.gratis?'checked':''}> Primeiro Grau gratuito</label>`,
+    `<p>Confira e crie o poder.</p>`
+  ];
+  const titulos = ['Passo 1 de 4: nome','Passo 2 de 4: categoria','Passo 3 de 4: custo','Passo 4 de 4: revisar'];
+  const botoes = `<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+    ${w.passo>1?'<button class="sec" data-act="np-voltar">Voltar</button>':''}
+    ${w.passo<4?'<button data-act="np-prox">Próximo</button>':'<button data-act="np-criar">Criar poder</button>'}
+    <button class="sec" data-act="np-cancelar">Cancelar</button></div>`;
+  return `<div class="linha" style="display:block;margin-top:12px">
+    <div class="nome">${titulos[w.passo-1]}</div>${resumo}
+    <div style="margin-top:8px">${w.passo<4 ? campo[w.passo-1] : resumo}</div>
+    ${botoes}</div>`;
+}
+function lerWizard(){
+  const w = NP_WIZ; if(!w) return;
+  const n=$('#npw-nome'); if(n) w.nome=n.value.trim();
+  const c=$('#npw-cat'); if(c) w.cat=c.value;
+  const u=$('#npw-custo'); if(u) w.custo=num(u.value,0);
+  const g=$('#npw-gratis'); if(g) w.gratis=g.checked;
+}
+function criarPoderCustom(w){
+  if(!w.nome){ toast('Escreva o nome do Poder.'); return false; }
+  if(F.poderes.some(p=>p.nome.toLowerCase()===w.nome.toLowerCase())){ toast('Este Poder já está na ficha.'); return false; }
+  const antes = F.poderes.length;
+  addPoder(w.nome, w.cat, w.custo);
+  if(F.poderes.length>antes && w.gratis){ F.poderes[F.poderes.length-1].gratis = true; afterChange(); }
+  return F.poderes.length>antes;
+}
+
+function htmlSaber(){
+  const conh = F.conhecimentos.map((c,i)=>`<div class="linha"><div class="nome">${esc(c.nome)}</div><label class="inl"><input type="checkbox" data-chk="conhecimentos.${i}.gratis" ${c.gratis?'checked':''}> grátis</label><label class="inl">Redução <input type="number" min="0" max="99" data-num="conhecimentos.${i}.reducao" value="${num(c.reducao,0)}" style="width:62px" ${c.gratis?'disabled':''}> PAX</label><div class="sub">${c.gratis?0:Math.max(0,num(c.custo,4)-Math.max(0,num(c.reducao,0)))} PAX</div><button class="x" data-act="conh-del" data-i="${i}">✕</button></div>`).join('') || '<p class="mut">Nenhum Conhecimento.</p>';
+  const trac = F.tracos.map((t,i)=>`<div class="linha"><div class="nome">${esc(t.nome)}<div class="sub">${esc(t.cat||'')}${t.pre?' · pré-requisito: '+esc(t.pre):''}</div>${t.nome==='Metalutador'?'<div class="sub" style="color:var(--yel)">Lembrete: adicione o Grau 1 em um Treinamento Marcial na aba Poderes.</div>':''}</div><label class="inl"><input type="checkbox" data-chk="tracos.${i}.gratis" ${t.gratis?'checked':''}> grátis</label><div class="sub"><select data-num="tracos.${i}.custo" ${t.gratis?'disabled':''}>${[...new Set([4,8,12,num(t.custo,4)])].sort((a,b)=>a-b).map(v=>`<option value="${v}" ${num(t.custo,4)===v?'selected':''}>${v}</option>`).join('')}</select> PAX</div><button class="x" data-act="trac-del" data-i="${i}">✕</button></div>`).join('') || '<p class="mut">Nenhum Traço.</p>';
+  const cKnow = CONHECIMENTOS.map((c,i)=>`<details><summary>${esc(c.n)} <span class="mut">4 PAX</span></summary><p>${esc(c.d)}</p><div class="acoes"><button class="peq" data-act="conh-add-cat" data-i="${i}">+ adicionar (4 PAX)</button><button class="sec peq" data-act="conh-add-cat-free" data-i="${i}">+ adicionar grátis</button></div></details>`).join('');
+  const cTrac = TRACOS.map((t,i)=>`<details><summary>${esc(t.n)} <span class="mut">${t.cat} · ${CUSTO_TRACO[t.cat]} PAX</span></summary><p>${esc(t.d)}</p>${t.pre?`<p class="mut">Pré-requisito: ${esc(t.pre)}</p>`:''}<div class="acoes"><button class="peq" data-act="trac-add-cat" data-i="${i}">+ adicionar (${CUSTO_TRACO[t.cat]} PAX)</button><button class="sec peq" data-act="trac-add-cat-free" data-i="${i}">+ adicionar grátis</button></div></details>`).join('');
+  return `
+  <section class="card">
+    <h2>Conhecimentos</h2>
+    <p class="nota">Cada Conhecimento custa 4 PAX. A gratuidade pode vir de Origem, Traço, habilidade ou outra regra aplicável; use “adicionar grátis” quando houver essa concessão. A redução adicional diminui o custo em PAX, até zero.</p>
+    ${conh}
+    <h3>Catálogo</h3>
+    ${cKnow}
+    <h3>Outro Conhecimento</h3>
+    <div class="grid2"><label>Nome<input id="nc-nome" placeholder="Ex.: Acrobacia"></label></div>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button data-act="conh-add">Adicionar Conhecimento</button><button class="sec" data-act="conh-add-free">Adicionar Conhecimento grátis</button></div>
+  </section>
+  <section class="card">
+    <h2>Traços</h2>
+    <p class="nota">Simples: 4 PAX · Intermediário: 6 PAX · Avançado: 12 PAX. Traços não pedem custo em PAX fixo na lista: os valores acima seguem a categoria.</p>
+    ${trac}
+    <h3>Catálogo</h3>
+    ${cTrac}
+    <h3>Outro Traço</h3>
+    <div class="grid3">
+      <label>Nome<input id="nt-nome" placeholder="Ex.: Ajudante"></label>
+      <label>Custo PAX<select id="nt-custo"><option value="4">4</option><option value="6">6</option><option value="12">12</option></select></label>
+    </div>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button data-act="trac-add">Adicionar Traço</button><button class="sec" data-act="trac-add-free">Adicionar Traço grátis</button></div>
+  </section>`;
+}
+
+function htmlEquip(){
+  const eqs = F.equipamentos.map((e,i)=>{
+    const cat = EQUIP_CATALOGO.find(c=>c.nome===e.nome) || {};
+    const mats = Object.keys(MATERIAIS).filter(m=>m==='nenhum'||!MATERIAIS[m].tipos||MATERIAIS[m].tipos.includes(e.tipo));
+    let extra = '';
+    if(e.tipo==='armadura') extra = `<label class="inl"><input type="checkbox" data-act-chk="eq-equip" data-i="${i}" ${e.equipado?'checked':''}> vestida</label>`;
+    if(e.tipo==='apetrecho') extra = `<div class="stepper"><span class="mut">usos</span><button class="sec peq" data-act="eq-uso" data-i="${i}" data-d="-1">−</button><span class="num">${3-(e.usosGastos||0)}/3</span><button class="peq" data-act="eq-uso" data-i="${i}" data-d="1">+</button></div>`;
+    if(e.tipo==='marcial' || e.tipo==='distancia') extra = `<label>Material<select data-sel="equipamentos.${i}.material">${mats.map(m=>`<option value="${esc(m)}" ${m===(e.material||'nenhum')?'selected':''}>${esc(MATERIAIS[m].n)}</option>`).join('')}</select></label>`;
+    if(e.tipo==='armadura') return `<div class="linha" style="display:block"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end"><label style="flex:1 1 200px">Nome<input data-txt="equipamentos.${i}.nome" value="${esc(e.nome)}"></label><label>Custo PAX<input type="number" min="0" data-num="equipamentos.${i}.base" value="${num(e.base)}" style="width:90px"></label><label>Defesa<input type="number" data-num="equipamentos.${i}.def" value="${num(e.def)}" style="width:80px"></label><label>RD<input type="number" min="0" data-num="equipamentos.${i}.rd" value="${num(e.rd)}" style="width:80px"></label><label>Agilidade<input type="number" data-num="equipamentos.${i}.agi" value="${num(e.agi)}" style="width:80px"></label><label class="inl"><input type="checkbox" data-act-chk="eq-equip" data-i="${i}" ${e.equipado?'checked':''}> vestida</label><button class="x" data-act="eq-del" data-i="${i}" aria-label="Remover armadura">✕</button></div><div class="sub">${esc(cat.nota||'')}</div></div>`;
+    return `<div class="linha"><div class="nome">${esc(e.nome)} <span class="chip">${esc(TIPO_NOME[e.tipo]||e.tipo)}</span><div class="sub">${esc(cat.nota||'')}</div></div>${extra}<div class="sub">${custoEq(e)} PAX</div><button class="x" data-act="eq-del" data-i="${i}">✕</button></div>`;
+  }).join('') || '<p class="mut">Nenhum equipamento.</p>';
+  const cats = EQUIP_CATALOGO.map((c,i)=>`<option value="${i}">${esc(c.nome)} · ${c.base} PAX</option>`).join('');
+  return `
+  <section class="card">
+    <h2>Equipamento</h2>
+    <p class="nota">Armas e Apetrechos custam 1 PAX cada. Só uma Armadura pode ser vestida por vez. Armas criam um ataque na aba Combate.</p>
+    ${eqs}
+    <h3>Adicionar</h3>
+    <div class="grid2">
+      <label>Item<select id="ne-sel">${cats}</select></label>
+      <label>Nome próprio (opcional)<input id="ne-nome" placeholder="Ex.: Este é meu tridente"></label>
+    </div>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+      <button data-act="eq-add">Adicionar item</button>
+      <button class="sec" data-act="usos-reset">Nova Edição: recarregar apetrechos</button>
+    </div>
+  </section>`;
+}
+
+function htmlArquetipo(){
+  const arq = ARQUETIPOS[F.ident.arquetipo];
+  const hab = F.habilidades.map((h,i)=>`<div class="linha"><div class="nome">${esc(h.nome)}${h.personalizada?' <span class=\"sub\">(adicionada manualmente)</span>':''}</div><button class="x" data-act="hab-del" data-i="${i}">✕</button></div>`).join('') || '<p class="mut">Nenhuma Habilidade.</p>';
+  const sugHab = arq ? arq.hab.filter(n=>!F.habilidades.some(h=>h.nome===n)).map(n=>`<button type="button" class="chip acao" data-act="hab-add-sug" data-nome="${esc(n)}">+ ${esc(n)}</button>`).join('') : '<span class="mut">Escolha um Arquétipo na aba Identidade.</span>';
+  const fixas = complicacoesFixasAtuais().map(l=>`<div class="linha" style="display:block"><div class="nome">${esc(l.nome)} <span class="sub">${esc(l.tipo)}</span></div><p class="sub">${esc(l.descricao)}</p><label>Detalhes adicionais<textarea data-txt="complicacoesFixas.${l.chave}" rows="2" placeholder="Explique como essa complicação aparece no seu herói.">${esc(F.complicacoesFixas[l.chave]||'')}</textarea></label></div>`).join('') || '<p class="mut">A Origem e o Arquétipo atuais não possuem complicações automáticas cadastradas.</p>';
+  const lims = F.limitacoes.map((l,i)=>`<div class="linha" style="display:block"><div style="display:flex;align-items:center;gap:10px"><label style="flex:1">Nome da fraqueza<input data-txt="limitacoes.${i}.nome" value="${esc(l.nome||'')}" placeholder="Digite uma fraqueza"></label><button class="x" data-act="lim-del" data-i="${i}" title="Remover">✕</button></div><div class="sub">${esc(l.tipo||'Personalizada')}</div><label style="margin-top:8px">Explicação adicional<textarea data-txt="limitacoes.${i}.obs" rows="3" placeholder="Explique como essa fraqueza afeta o herói.">${esc(l.obs||'')}</textarea></label></div>`).join('') || '<p class="mut">Nenhuma fraqueza adicional adicionada.</p>';
+  const catLim = LIMITACOES.map((l,i)=>`<details><summary>${esc(l.n)} <span class="mut">${esc(l.tipo)}</span></summary><p>${esc(l.d)}</p><div class="acoes"><button class="peq" data-act="lim-add-cat" data-i="${i}">+ adicionar como fraqueza</button></div></details>`).join('');
+  const catOpts = LIMITACOES.map((l,i)=>`<option value="${i}">${esc(l.n)} — ${esc(l.tipo)}</option>`).join('');
+  return `
+  <section class="card">
+    <h2>Arquétipo: ${esc(F.ident.arquetipo||'—')}</h2>
+    <p class="nota">As Habilidades sugeridas pelo Arquétipo respeitam o limite de ${T().hab} no Tier ${F.ident.tier} e não custam PAX.</p>
+    ${hab}
+    <h3>Sugestões do Arquétipo</h3><div>${sugHab}</div>
+    <div class="grid2" style="margin-top:10px"><label>Adicionar outras habilidades<input id="nh-nome" placeholder="Ex.: habilidade especial, talento narrativo"></label></div>
+    <p class="nota">Use este campo livre para adicionar outros elementos variados do personagem, como habilidades próprias, capacidades especiais, talentos ou características que queira registrar. Eles também aparecerão na seção Habilidades do resumo.</p>
+    <div style="margin-top:10px"><button data-act="hab-add">Adicionar outras habilidades</button></div>
+  </section>
+  <section class="card">
+    <h2>Fraquezas obrigatórias da Origem e do Arquétipo</h2>
+    <p class="nota">Estas fraquezas são determinadas pela Origem e pelo Arquétipo escolhidos. Permanecem na ficha e não podem ser removidas. Use os campos para registrar particularidades do seu herói.</p>
+    ${fixas}
+  </section>
+  <section class="card">
+    <h2>Fraquezas adicionais</h2>
+    <p class="nota">Adicione apenas se fizer sentido para o personagem. Você pode criar uma fraqueza do zero ou escolher qualquer exemplo do catálogo, inclusive os associados a outras Origens e Arquétipos. Todas têm campo para explicações adicionais.</p>
+    <div class="acoes"><button data-act="lim-add">+ Adicionar fraqueza</button></div>
+    ${lims}
+    <h3>Exemplos de fraquezas e complicações</h3>
+    ${catLim}
+  </section>`;
+}
+
+function htmlCombate(){
+  const linhas = F.ataques.map((a,i)=>`<div class="linha" style="display:block">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <div class="nome">${esc(a.nome)}<div class="sub">${esc(a.origem||'')}</div></div>
+        <div><span class="mut" style="font-size:11px">TESTE</span><br><b style="font-size:18px">${sgn(atqTeste(a))}</b></div>
+        <div><span class="mut" style="font-size:11px">DANO</span><br><b style="font-size:18px">${esc(atqDano(a))}</b></div>
+        <div><span class="mut" style="font-size:11px">TIPO</span><br>${esc(a.tipo||'Físico')}</div>
+        <div><span class="mut" style="font-size:11px">DET.</span><br>${num(a.det)||'—'}</div>
+        <button class="x" data-act="atq-del" data-i="${i}" title="Excluir este ataque">✕</button>
+      </div>
+      <details><summary>Ajustes</summary>
+        <div class="grid3" style="margin-top:6px">
+          <label>Atributo do teste<select data-sel="ataques.${i}.atrAtq">${atrOpts(a.atrAtq)}</select></label>
+          <label>Bônus no teste<input type="number" data-num="ataques.${i}.bonusAtq" value="${num(a.bonusAtq)}"></label>
+          <label>Atributo do dano<select data-sel="ataques.${i}.atrDano">${atrOpts(a.atrDano)}</select></label>
+          <label>Bônus no dano<input type="number" data-num="ataques.${i}.bonusDano" value="${num(a.bonusDano)}"></label>
+          <label>Tipo<select data-sel="ataques.${i}.tipo">${opt(['Físico','Energético','Elemental','Mágico','Psíquico'],a.tipo||'Físico')}</select></label>
+          <label>Custo Determinação<input type="number" min="0" data-num="ataques.${i}.det" value="${num(a.det)}"></label>
+        </div>
+      </details>
+    </div>`).join('') || '<p class="mut">Nenhum ataque na ficha.</p>';
+  const restaura = F.ataques.some(a=>a.id==='desarmado') ? '' : '<button class="sec" data-act="ataque-base">Restaurar ataque desarmado</button>';
+  return `
+  <section class="card">
+    <h2>Combate</h2>
+    <div class="stats">
+      <div class="stat"><small>Determinação máx.</small><b>${detMax()}</b></div>
+      <div class="stat"><small>Defesa</small><b>${defesa()}</b></div>
+      <div class="stat"><small>Iniciativa</small><b>${iniciativa()}</b></div>
+      <div class="stat"><small>Redução de Dano</small><b>${rdTotal()}</b></div>
+      <div class="stat"><small>Bônus de Ataque (Tier)</small><b>${sgn(T().atq)}</b></div>
+      <div class="stat"><small>Dado de Dano</small><b>${T().dado}</b></div>
+    </div>
+    <p class="nota">Teste = bônus do Tier + atributo + bônus. Dano = Dado do Tier + atributo + bônus.</p>
+    <div class="grid3" style="margin-top:10px">
+      <label>Bônus de Defesa<input type="number" data-num="bonus.def" value="${F.bonus.def}"></label>
+      <label>Bônus de Iniciativa<input type="number" data-num="bonus.ini" value="${F.bonus.ini}"></label>
+      <label>Bônus de RD<input type="number" data-num="bonus.rd" value="${F.bonus.rd}"></label>
+      <label>Ajuste de Determinação<input type="number" data-num="bonus.det" value="${num(F.bonus.det,0)}"></label>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Ataques da ficha</h2>
+    <p class="nota">Os ataques ficam salvos na ficha. Armas e Poderes de ataque criam uma linha automaticamente. Use ✕ para excluir qualquer linha.</p>
+    ${linhas}
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">${restaura}</div>
+  </section>
+  <section class="card">
+    <h2>Novo ataque</h2>
+    <div class="grid3">
+      <label>Nome<input id="ac-nome" placeholder="Ex.: Soco de Ironveil"></label>
+      <label>Atributo do teste<select id="ac-atq">${atrOpts('pre')}</select></label>
+      <label>Bônus no teste<input id="ac-batq" type="number" value="0"></label>
+      <label>Atributo do dano<select id="ac-dano">${atrOpts('pot')}</select></label>
+      <label>Bônus no dano<input id="ac-bdano" type="number" value="0"></label>
+      <label>Tipo<select id="ac-tipo">${opt(['Físico','Energético','Elemental','Mágico','Psíquico'],'Físico')}</select></label>
+      <label>Custo Determinação<input id="ac-det" type="number" min="0" value="0"></label>
+    </div>
+    <div style="margin-top:10px"><button data-act="atq-add">Adicionar ataque</button></div>
+  </section>`;
+}
+
+function htmlEstado(){
+  const e = F.estado; const max = detMax();
+  const atual = e.detAtual==null ? max : e.detAtual;
+  return `
+  <section class="card">
+    <h2>Determinação atual</h2>
+    <div class="stats">
+      <div class="stat"><small>Atual</small><b>${atual}</b></div>
+      <div class="stat"><small>Máximo</small><b>${max}</b></div>
+    </div>
+    <div class="linha" style="margin-top:8px">
+      <div class="stepper">
+        <button class="sec peq" data-act="det-atual" data-d="-5">−5</button>
+        <button class="sec peq" data-act="det-atual" data-d="-1">−1</button>
+        <button class="peq" data-act="det-atual" data-d="1">+1</button>
+        <button class="peq" data-act="det-atual" data-d="5">+5</button>
+      </div>
+      <button class="sec" data-act="det-cheio">Recuperar tudo</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Condições</h2>
+    <div class="grid3">
+      <label class="inl" style="font-size:15px"><input type="checkbox" data-chk="estado.cansado" ${e.cansado?'checked':''}> Cansado</label>
+      <label class="inl" style="font-size:15px"><input type="checkbox" data-chk="estado.ferido" ${e.ferido?'checked':''}> Ferido</label>
+      <label class="inl" style="font-size:15px"><input type="checkbox" data-chk="estado.ko" ${e.ko?'checked':''}> K.O.</label>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Pontos de Roteiro</h2>
+    <div class="stepper">
+      <button class="sec" data-act="pr" data-d="-1">−</button>
+      <span class="num">${e.pr||0}</span>
+      <button data-act="pr" data-d="1">+</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Anotações</h2>
+    <textarea data-txt="estado.obs" rows="4" placeholder="Estado, lembretes, Limitações ativas...">${esc(e.obs||'')}</textarea>
+  </section>`;
+}
+
+function htmlArquivo(){
+  return `
+  <section class="card">
+    <h2>Salvar e carregar</h2>
+    <p class="nota">O arquivo .txt é legível e pode ser editado à mão. A ficha também fica como rascunho neste navegador.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+      <button data-act="salvar">Salvar ficha (.txt)</button>
+      <label class="sec" style="padding:8px 12px;border-radius:8px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)">Carregar ficha (.txt)<input id="arq-file" type="file" accept=".txt,text/plain" style="display:none"></label>
+      <button class="perigo" data-act="nova">${NOVA_PEND?'Confirmar nova ficha':'Nova ficha'}</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Regras</h2>
+    <label class="inl" style="font-size:15px"><input type="checkbox" data-chk="cfg.bloquear" ${F.cfg.bloquear?'checked':''}> Bloquear compras que ultrapassem os limites de Atributo, Grau, Técnicas e Habilidades</label>
+    <p class="nota">Desligado, o app permite ultrapassar esses limites e mostra avisos na ficha.</p>
+    <label class="inl" style="font-size:15px;margin-top:10px"><input type="checkbox" data-chk="cfg.ignorarPax" ${F.cfg.ignorarPax?'checked':''}> Ignorar o limite de PAX</label>
+    <p class="nota">Ativado, permite gastar mais PAX do que o total disponível e exibir saldo negativo. As demais regras continuam valendo.</p>
+  </section>
+`;
+}
+
+/* ==============================================================
+   TXT: gravar e ler
+   ============================================================== */
+const sim = b=>b?'sim':'não';
+function paraTxt(f){
+  const L = [];
+  const sec = t=>{ L.push(''); L.push('['+t+']'); };
+  const lim = s=>String(s??'').replace(/\|/g,'/').replace(/\r?\n/g,' ');
+  L.push('JUSTICE LEAGUE UNLIMITED RPG - FICHA DE HERÓI');
+  sec('IDENTIDADE');
+  L.push('Nome do personagem: '+lim(f.ident.personagem));
+  L.push('Nome do herói: '+lim(f.ident.heroi));
+  L.push('Jogador: '+lim(f.ident.jogador));
+  L.push('Tipo de identidade: '+f.ident.identidade);
+  L.push('Tier: '+f.ident.tier+' - '+TIERS[f.ident.tier].nome);
+  L.push('Origem: '+f.ident.origem);
+  L.push('Arquétipo: '+(f.ident.arquetipo||'—'));
+  sec('CONFIGURACAO');
+  L.push('Bloquear limites: '+sim(f.cfg.bloquear));
+  L.push('Ignorar limite de PAX: '+sim(f.cfg.ignorarPax));
+  sec('ATRIBUTOS');
+  L.push('Atributo | Comprado | Bônus de poderes/itens');
+  ATRS.forEach(a=>L.push(`${a.n} | ${f.atr[a.k]||0} | ${f.atrBonus[a.k]||0}`));
+  sec('DETERMINACAO E BONUS');
+  L.push('Determinação comprada: '+f.detExtra);
+  L.push('Bônus de Defesa: '+f.bonus.def);
+  L.push('Bônus de Iniciativa: '+f.bonus.ini);
+  L.push('Bônus de RD: '+f.bonus.rd);
+  L.push('Ajuste de Determinação: '+num(f.bonus.det,0));
+  sec('GANHOS DE PAX');
+  L.push('Motivo | PAX');
+  f.pax.ganhos.forEach(g=>L.push(`${lim(g.motivo)} | ${num(g.valor)}`));
+  sec('PODERES');
+  L.push('Nome | Grau | Custo por grau | Categoria | Grau gratuito | Limitação de Poder | Redução adicional | Graus grátis extras | Concessões da Origem aplicadas | Kit sob medida');
+  f.poderes.forEach(p=>L.push(`${lim(p.nome)} | ${p.grau} | ${p.custo} | ${lim(p.cat)} | ${sim(p.gratis)} | ${sim(p.limPoder)} | ${num(p.reducao,0)} | ${num(p.gratisExtras,0)} | ${(p.origemGratisAplicada||[]).join(',')} | ${sim(!!p.kitSob)}`));
+  sec('TECNICAS');
+  L.push('Poder | Técnica | Tipo (vaga ou extra)');
+  f.poderes.forEach(p=>{
+    (p.tecnicas||[]).forEach(t=>L.push(`${lim(p.nome)} | ${lim(t)} | vaga`));
+    (p.extras||[]).forEach(t=>L.push(`${lim(p.nome)} | ${lim(t)} | extra`));
+  });
+  sec('CONHECIMENTOS');
+  L.push('Nome | Grátis | Custo | Redução adicional');
+  f.conhecimentos.forEach(c=>L.push(`${lim(c.nome)} | ${sim(c.gratis)} | ${num(c.custo,4)} | ${num(c.reducao,0)}`));
+  sec('TRACOS');
+  L.push('Nome | Categoria | Grátis | Custo');
+  f.tracos.forEach(t=>L.push(`${lim(t.nome)} | ${lim(t.cat||'')} | ${sim(t.gratis)} | ${num(t.custo,4)}`));
+  sec('EQUIPAMENTOS');
+  L.push('Nome | Tipo | Material | Custo base | Vestida/Equipada | Usos gastos | Id | Defesa | RD | Agilidade');
+  f.equipamentos.forEach(e=>L.push(`${lim(e.nome)} | ${e.tipo} | ${e.material||'nenhum'} | ${num(e.base)} | ${sim(e.equipado)} | ${num(e.usosGastos)} | ${lim(e.uid||'')} | ${num(e.def)} | ${num(e.rd)} | ${num(e.agi)}`));
+  sec('HABILIDADES');
+  L.push('Nome | Arquétipo | Personalizada');
+  f.habilidades.forEach(h=>L.push(`${lim(h.nome)} | ${lim(h.arq)} | ${sim(!!h.personalizada)}`));
+  sec('COMPLICACOES FIXAS');
+  Object.entries(f.complicacoesFixas||{}).forEach(([k,v])=>L.push(`${lim(k)} | ${lim(v)}`));
+  sec('LIMITACOES');
+  L.push('Nome | Tipo | Observação');
+  f.limitacoes.forEach(l=>L.push(`${lim(l.nome)} | ${lim(l.tipo||'')} | ${lim(l.obs||'')}`));
+  sec('ATAQUES');
+  L.push('Id | Nome | Origem | Atributo do teste | Bônus no teste | Atributo do dano | Bônus no dano | Tipo | Custo Determinação | Referência');
+  f.ataques.forEach(a=>L.push(`${lim(a.id)} | ${lim(a.nome)} | ${lim(a.origem||'')} | ${a.atrAtq||'nenhum'} | ${num(a.bonusAtq)} | ${a.atrDano||'nenhum'} | ${num(a.bonusDano)} | ${lim(a.tipo||'Físico')} | ${num(a.det)} | ${lim(a.ref||'')}`));
+  sec('ESTADO');
+  L.push('Determinação atual: '+(f.estado.detAtual==null?'vazio':f.estado.detAtual));
+  L.push('Cansado: '+sim(f.estado.cansado));
+  L.push('Ferido: '+sim(f.estado.ferido));
+  L.push('K.O.: '+sim(f.estado.ko));
+  L.push('Pontos de Roteiro: '+num(f.estado.pr));
+  sec('ANOTACOES');
+  if(f.anotacoes) L.push(f.anotacoes);
+  if(f.estado.obs) L.push('Estado: '+f.estado.obs.replace(/\r?\n/g,' '));
+  return L.join('\n')+'\n';
+}
+
+function lerTxt(texto){
+  const linhas = texto.replace(/\r/g,'').split('\n');
+  if(!/JUSTICE LEAGUE UNLIMITED RPG/i.test(linhas[0]||'')) throw new Error('cabeçalho da ficha não encontrado');
+  const f = novaFicha(); f.ataques = [];
+  let sc = ''; const anot = [];
+  const kv = l=>{ const i=l.indexOf(':'); return i<0?[l,'']:[l.slice(0,i).trim(), l.slice(i+1).trim()]; };
+  const cells = l=>l.split('|').map(s=>s.trim());
+  const sn = v=>/^sim$/i.test(v);
+  for(const raw of linhas.slice(1)){
+    const l = raw.trim();
+    const m = l.match(/^\[(.+)\]$/);
+    if(m){ sc = m[1].toUpperCase(); continue; }
+    if(sc==='ANOTACOES'){ anot.push(raw); continue; }
+    if(!l) continue;
+    if(/^Formato:/i.test(l)) continue; // Compatibilidade com arquivos TXT antigos.
+    if(sc==='IDENTIDADE'){
+      const [k,v] = kv(l);
+      if(k==='Nome do personagem') f.ident.personagem=v;
+      else if(k==='Nome do herói') f.ident.heroi=v;
+      else if(k==='Jogador') f.ident.jogador=v;
+      else if(k==='Tipo de identidade') f.ident.identidade = v.startsWith('Pública')?'Pública':'Secreta';
+      else if(k==='Tier') f.ident.tier = v.split(/[\s-]/)[0] || 'D';
+      else if(k==='Origem') f.ident.origem = v;
+      else if(k==='Arquétipo') f.ident.arquetipo = v==='—'?'':v;
+    }
+    else if(sc==='CONFIGURACAO'){ if(/Bloquear/i.test(l)) f.cfg.bloquear = sn(kv(l)[1]); else if(/Ignorar limite de PAX/i.test(l)) f.cfg.ignorarPax = sn(kv(l)[1]); }
+    else if(sc==='COMPLICACOES FIXAS'){ const c=cells(l); if(c[0]) f.complicacoesFixas[c[0]]=c[1]||''; }
+    else if(sc==='ATRIBUTOS'){
+      const c = cells(l); if(c[0]==='Atributo') continue;
+      const k = atrKeyPorNome(c[0]); if(k){ f.atr[k]=num(c[1]); f.atrBonus[k]=num(c[2]); }
+    }
+    else if(sc==='DETERMINACAO E BONUS'){
+      const [k,v] = kv(l);
+      if(k==='Determinação comprada') f.detExtra=num(v);
+      else if(k==='Bônus de Defesa') f.bonus.def=num(v);
+      else if(k==='Bônus de Iniciativa') f.bonus.ini=num(v);
+      else if(k==='Bônus de RD') f.bonus.rd=num(v);
+      else if(k==='Ajuste de Determinação') f.bonus.det=num(v);
+    }
+    else if(sc==='GANHOS DE PAX'){ const c=cells(l); if(c[0]==='Motivo') continue; f.pax.ganhos.push({motivo:c[0],valor:num(c[1])}); }
+    else if(sc==='PODERES'){ const c=cells(l); if(c[0]==='Nome') continue;
+      f.poderes.push({nome:c[0],grau:Math.max(1,num(c[1],1)),custo:num(c[2]),cat:c[3]||'Superpoder',gratis:sn(c[4]||''),limPoder:sn(c[5]||''),reducao:num(c[6],0),gratisExtras:num(c[7],0),origemGratisAplicada:c[8]?c[8].split(','):[],kitSob:sn(c[9]||''),tecnicas:[],extras:[]}); }
+    else if(sc==='TECNICAS'){ const c=cells(l); if(c[0]==='Poder') continue;
+      const p = f.poderes.find(x=>x.nome===c[0]); if(!p) continue;
+      if(c[2]==='extra') p.extras.push(c[1]); else p.tecnicas.push(c[1]); }
+    else if(sc==='CONHECIMENTOS'){ const c=cells(l); if(c[0]==='Nome') continue; f.conhecimentos.push({nome:c[0],gratis:sn(c[1]||''),custo:num(c[2],4),reducao:num(c[3],0)}); }
+    else if(sc==='TRACOS'||sc==='TRAÇOS'){ const c=cells(l); if(c[0]==='Nome') continue;
+      f.tracos.push({nome:c[0],cat:c[1]||'Simples',gratis:sn(c[2]||''),custo:num(c[3],4)}); }
+    else if(sc==='EQUIPAMENTOS'){ const c=cells(l); if(c[0]==='Nome') continue;
+      const ref=EQUIP_CATALOGO.find(x=>x.nome===c[0])||{}; const temStats=c[7]!==undefined&&c[7]!=='';
+      f.equipamentos.push({uid:c[6]||uid(),nome:c[0],tipo:c[1]||'outro',material:c[2]||'nenhum',base:num(c[3]),equipado:sn(c[4]||''),usosGastos:num(c[5]),def:temStats?num(c[7]):num(ref.def),rd:temStats?num(c[8]):num(ref.rd),agi:temStats?num(c[9]):num(ref.agi)}); }
+    else if(sc==='HABILIDADES DE ARQUETIPO'||sc==='HABILIDADES'){ const c=cells(l); if(c[0]==='Nome') continue; f.habilidades.push({nome:c[0],arq:c[1]||'',personalizada:sn(c[2]||'')}); }
+    else if(sc==='LIMITACOES'){ const c=cells(l); if(c[0]==='Nome') continue; f.limitacoes.push({nome:c[0],tipo:c[1]||'',obs:c[2]||''}); }
+    else if(sc==='ATAQUES'){ const c=cells(l); if(c[0]==='Id') continue;
+      f.ataques.push({id:c[0],nome:c[1],origem:c[2]||'',atrAtq:c[3]==='nenhum'?'':c[3],bonusAtq:num(c[4]),atrDano:c[5]==='nenhum'?'':c[5],bonusDano:num(c[6]),tipo:c[7]||'Físico',det:num(c[8]),ref:c[9]||''}); }
+    else if(sc==='ESTADO'){
+      const [k,v] = kv(l);
+      if(k==='Determinação atual') f.estado.detAtual = (v==='vazio'||v==='')?null:num(v);
+      else if(k==='Cansado') f.estado.cansado=sn(v);
+      else if(k==='Ferido') f.estado.ferido=sn(v);
+      else if(k==='K.O.') f.estado.ko=sn(v);
+      else if(k==='Pontos de Roteiro') f.estado.pr=num(v);
+    }
+  }
+  while(anot.length && anot[anot.length-1].trim()==='') anot.pop();
+  const idx = anot.findIndex(x=>/^Estado:/.test(x.trim()));
+  if(idx>=0){ f.estado.obs = anot.splice(idx,1)[0].trim().replace(/^Estado:\s*/,''); }
+  f.anotacoes = anot.join('\n');
+  // Equipamentos ganham uid novo; sem ataque de desarmado, restaura o padrão
+  if(!f.ataques.some(a=>a.id==='desarmado')) f.ataques.unshift(ataqueBase());
+  return f;
+}
+
+/* ==============================================================
+   AÇÕES E EVENTOS
+   ============================================================== */
+const ACT = {
+  imprimir:()=>capturarResumo(),
+  tab:({v})=>{ ABA=v; render(); },
+  atr:({k,d})=>mudaAtr(k,num(d)),
+  det:({d})=>mudaDet(num(d)),
+  'ganho-add':()=>{
+    const m=$('#pg-motivo').value.trim(), v=num($('#pg-valor').value,0);
+    if(!m){ toast('Escreva o motivo do ganho.'); return; }
+    F.pax.ganhos.push({motivo:m,valor:v}); afterChange();
+  },
+  'ganho-del':({i})=>{ F.pax.ganhos.splice(num(i),1); afterChange(); },
+  'pod-kit':({nome})=>{
+    const c=CATALOGO.find(x=>x.nome===nome);
+    if(c){ addPoder(c.nome,c.cat,c.custo); return; }
+    toast(`"${nome}" ainda não tem custo cadastrado. Use “Criar poder customizado”.`);
+  },
+  'np-iniciar':()=>{ NP_WIZ={passo:1,nome:'',cat:'Superpoder',custo:3,gratis:false}; render(); setTimeout(()=>{ const i=$('#npw-nome'); if(i) i.focus(); },0); },
+  'np-prox':()=>{
+    lerWizard(); const w=NP_WIZ; if(!w) return;
+    if(w.passo===1){ if(!w.nome){ toast('Escreva o nome do Poder.'); return; } if(F.poderes.some(p=>p.nome.toLowerCase()===w.nome.toLowerCase())){ toast('Este Poder já está na ficha.'); return; } }
+    if(w.passo===3 && num(w.custo,-1)<0){ toast('Informe o custo por Grau.'); return; }
+    w.passo++; render(); setTimeout(()=>{ const i=$('#npw-nome')||$('#npw-cat')||$('#npw-custo'); if(i) i.focus(); },0);
+  },
+  'np-voltar':()=>{ lerWizard(); NP_WIZ.passo--; render(); },
+  'np-cancelar':()=>{ NP_WIZ=null; render(); },
+  'np-criar':()=>{ lerWizard(); if(criarPoderCustom(NP_WIZ)){ NP_WIZ=null; } else render(); },
+  'orig-escolha':()=>{
+    const nome=$('#oe-sel').value;
+    if(F.poderes.some(p=>p.nome===nome)){ toast('Este Poder já está na ficha.'); return; }
+    const c=CATALOGO.find(x=>x.nome===nome);
+    F.poderes.push({nome,cat:c?c.cat:'Superpoder',custo:c?c.custo:0,grau:1,gratis:true,gratisExtras:0,origemGratisAplicada:['escolha:'+F.ident.origem],reducao:0,limPoder:false,tecnicas:[],extras:[]});
+    sincronizaAtaques(); afterChange();
+  },
+  'pod-add':()=>{
+    const sel=$('#np-sel').value;
+    if(!sel){ toast('Escolha um Poder da lista ou crie um customizado.'); return; }
+    const c=CATALOGO.find(x=>x.nome===sel); addPoder(c.nome,c.cat,c.custo);
+  },
+  'pod-add-free':()=>{
+    const sel=$('#np-sel').value;
+    if(!sel){ toast('Escolha um Poder da lista.'); return; }
+    const c=CATALOGO.find(x=>x.nome===sel);
+    if(F.poderes.some(p=>p.nome===sel)){ const p=F.poderes.find(p=>p.nome===sel); if(p.gratis) p.gratisExtras=num(p.gratisExtras,0)+1; else p.gratis=true; afterChange(); return; }
+    const novo={nome:c.nome,cat:c.cat,custo:num(c.custo,0),grau:1,gratis:true,gratisExtras:0,origemGratisAplicada:[],reducao:0,limPoder:false,tecnicas:[],extras:[]};
+    if(origem().soKit && !isKit(novo)){ toast('Esta Origem não permite Poderes fora do Kit.'); return; }
+    F.poderes.push(novo); sincronizaAtaques(); afterChange();
+  },
+  'pod-grau':({i,d})=>mudaGrau(num(i),num(d)),
+  'pod-del':({i})=>{
+    const nome = F.poderes[num(i)].nome;
+    F.poderes.splice(num(i),1);
+    F.ataques = F.ataques.filter(a=>a.ref!=='poder:'+nome);
+    afterChange();
+  },
+  'tec-add':({i,n})=>addTecnica(num(i),n,false),
+  'tec-add-extra':({i,n})=>addTecnica(num(i),n,true),
+  'tec-del':({i,j})=>{ F.poderes[num(i)].tecnicas.splice(num(j),1); afterChange(); },
+  'tec-extra-del':({i,j})=>{ F.poderes[num(i)].extras.splice(num(j),1); afterChange(); },
+  'conh-add':()=>{
+    const n=$('#nc-nome').value.trim(); if(!n){ toast('Escreva o Conhecimento.'); return; }
+    F.conhecimentos.push({nome:n,gratis:false,custo:4,reducao:0}); afterChange();
+  },
+  'conh-add-cat':({i})=>{
+    const c=CONHECIMENTOS[num(i)];
+    if(F.conhecimentos.some(x=>x.nome===c.n)){ toast('Você já tem este Conhecimento.'); return; }
+    if(!pode(4) && recusa('PAX insuficiente para este Conhecimento (4 PAX).')) return;
+    F.conhecimentos.push({nome:c.n,gratis:false,custo:4,reducao:0}); afterChange();
+  },
+  'conh-add-cat-free':({i})=>{
+    const c=CONHECIMENTOS[num(i)]; if(!c) return;
+    const existente=F.conhecimentos.find(x=>x.nome===c.n);
+    if(existente){ existente.gratis=true; existente.reducao=0; afterChange(); return; }
+    F.conhecimentos.push({nome:c.n,gratis:true,custo:4,reducao:0}); afterChange();
+  },
+  'conh-add-free':()=>{
+    const n=$('#nc-nome').value.trim(); if(!n){ toast('Escreva o Conhecimento.'); return; }
+    const existente=F.conhecimentos.find(x=>x.nome.toLocaleLowerCase('pt-BR')===n.toLocaleLowerCase('pt-BR'));
+    if(existente){ existente.gratis=true; existente.reducao=0; afterChange(); return; }
+    F.conhecimentos.push({nome:n,gratis:true,custo:4,reducao:0}); afterChange();
+  },
+  'conh-del':({i})=>{ F.conhecimentos.splice(num(i),1); afterChange(); },
+  'trac-add':()=>{
+    const n=$('#nt-nome').value.trim(); if(!n){ toast('Escreva o Traço.'); return; }
+    const c=num($('#nt-custo').value,4);
+    if(!pode(c) && recusa('PAX insuficiente para este Traço.')) return;
+    F.tracos.push({nome:n,cat:'Personalizado',gratis:false,custo:c}); afterChange();
+  },
+  'trac-add-cat':({i})=>{
+    const t=TRACOS[num(i)]; const c=CUSTO_TRACO[t.cat];
+    if(F.tracos.some(x=>x.nome===t.n)){ toast('Você já tem este Traço.'); return; }
+    if(!pode(c) && recusa(`PAX insuficiente para este Traço (${c} PAX).`)) return;
+    F.tracos.push({nome:t.n,cat:t.cat,gratis:false,custo:c}); avisaTraco(t); afterChange();
+  },
+  'trac-add-cat-free':({i})=>{
+    const t=TRACOS[num(i)]; if(!t) return;
+    const existente=F.tracos.find(x=>x.nome===t.n);
+    if(existente){ existente.gratis=true; afterChange(); return; }
+    F.tracos.push({nome:t.n,cat:t.cat,gratis:true,custo:CUSTO_TRACO[t.cat]}); avisaTraco(t); afterChange();
+  },
+  'trac-add-free':()=>{
+    const n=$('#nt-nome').value.trim(); if(!n){ toast('Escreva o Traço.'); return; }
+    const c=num($('#nt-custo').value,4);
+    const existente=F.tracos.find(x=>x.nome.toLocaleLowerCase('pt-BR')===n.toLocaleLowerCase('pt-BR'));
+    if(existente){ existente.gratis=true; afterChange(); return; }
+    F.tracos.push({nome:n,cat:'Personalizado',gratis:true,custo:c}); afterChange();
+  },
+  'trac-del':({i})=>{ F.tracos.splice(num(i),1); afterChange(); },
+  'eq-add':()=>{
+    const c = EQUIP_CATALOGO[num($('#ne-sel').value)]; if(!c) return;
+    const nome = $('#ne-nome').value.trim() || c.nome;
+    const e = {uid:uid(),nome,tipo:c.tipo,material:'nenhum',base:c.base,equipado:false,usosGastos:0,def:c.def||0,rd:c.rd||0,agi:c.agi||0};
+    if(!pode(c.base) && recusa('PAX insuficiente para este item.')) return;
+    F.equipamentos.push(e);
+    if(c.tipo==='marcial') F.ataques.push({id:uid(),ref:e.uid,nome,origem:'Arma',atrAtq:'pre',bonusAtq:0,atrDano:'pot',bonusDano:1,tipo:'Físico',det:0});
+    if(c.tipo==='distancia') F.ataques.push({id:uid(),ref:e.uid,nome,origem:'Arma à distância',atrAtq:'pre',bonusAtq:1,atrDano:'',bonusDano:0,tipo:'Físico',det:0});
+    afterChange();
+  },
+  'eq-del':({i})=>{
+    const e = F.equipamentos[num(i)]; if(!e) return;
+    F.ataques = F.ataques.filter(a=>a.ref!==e.uid);
+    F.equipamentos.splice(num(i),1); afterChange();
+  },
+  'eq-equip':({i})=>{
+    const e=F.equipamentos[num(i)]; if(!e) return;
+    const novo = !e.equipado;
+    if(novo) F.equipamentos.forEach(x=>{ if(x.tipo==='armadura') x.equipado=false; });
+    e.equipado = novo; afterChange();
+  },
+  'eq-uso':({i,d})=>{
+    const e=F.equipamentos[num(i)]; if(!e) return;
+    e.usosGastos = Math.min(3,Math.max(0,(e.usosGastos||0)+num(d))); afterChange();
+  },
+  'usos-reset':()=>{ F.equipamentos.forEach(e=>e.usosGastos=0); toast('Apetrechos recarregados.'); afterChange(); },
+  'hab-add-sug':({nome})=>addHab(nome),
+  'hab-add':()=>addOutraHabilidade($('#nh-nome').value),
+  'hab-del':({i})=>{ F.habilidades.splice(num(i),1); afterChange(); },
+  'lim-add-cat':({i})=>{
+    const l=LIMITACOES[num(i)]; if(!l) return;
+    if(F.limitacoes.some(x=>x.nome===l.n)){ toast('Esta fraqueza já está na ficha.'); return; }
+    F.limitacoes.push({nome:l.n,tipo:l.tipo,obs:''}); afterChange();
+  },
+  'lim-add':()=>{ F.limitacoes.push({nome:'',tipo:'Personalizada',obs:''}); afterChange(); },
+  'lim-del':({i})=>{ F.limitacoes.splice(num(i),1); afterChange(); },
+  'atq-add':()=>{
+    const nome=$('#ac-nome').value.trim(); if(!nome){ toast('Dê um nome ao ataque.'); return; }
+    F.ataques.push({id:uid(),ref:'',nome,origem:'Personalizado',atrAtq:$('#ac-atq').value,bonusAtq:num($('#ac-batq').value),atrDano:$('#ac-dano').value,bonusDano:num($('#ac-bdano').value),tipo:$('#ac-tipo').value,det:num($('#ac-det').value)});
+    afterChange();
+  },
+  'atq-del':({i})=>{ F.ataques.splice(num(i),1); afterChange(); },
+  'ataque-base':()=>{ F.ataques.unshift(ataqueBase()); afterChange(); },
+  'det-atual':({d})=>{
+    const max=detMax(); const cur = F.estado.detAtual==null?max:F.estado.detAtual;
+    let nv = Math.max(0, cur + num(d));
+    if(nv>max && F.cfg.bloquear) nv=max;
+    F.estado.detAtual=nv; afterChange();
+  },
+  'det-cheio':()=>{ F.estado.detAtual=null; afterChange(); },
+  pr:({d})=>{ F.estado.pr=Math.max(0,(F.estado.pr||0)+num(d)); afterChange(); },
+  salvar:()=>salvarTxt(),
+  nova:()=>{
+    if(!NOVA_PEND){ NOVA_PEND=true; toast('Salve o .txt antes. Clique de novo em “Nova ficha” para confirmar.'); render(); setTimeout(()=>{ if(NOVA_PEND){ NOVA_PEND=false; render(); } },6000); return; }
+    NOVA_PEND=false; F=novaFicha(); ABA='ident'; afterChange(); toast('Ficha nova criada.');
+  }
+};
+
+function avisaTraco(t){
+  if(t.nome==='Metalutador' || t.n==='Metalutador') toast('Metalutador: adicione o Grau 1 em um Treinamento Marcial na aba Poderes (pré-requisito: Metahumano).');
+  else if(t.pre) toast(`Pré-requisito de ${t.n}: ${t.pre}. Confira com o Editor.`);
+}
+function falhaImagem(){
+  toast('Não consegui gerar a imagem neste navegador. Use Imprimir e escolha Salvar como PDF.');
+}
+function mostraImagemPronta(url,nome,blob){
+  const antigo = document.getElementById('imgbox'); if(antigo) antigo.remove();
+  const box = document.createElement('div'); box.id='imgbox';
+  box.setAttribute('role','status');
+  box.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:var(--panel);color:var(--ink);border:1px solid var(--red);border-radius:10px;padding:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 4px 18px #0008';
+  const txt = document.createElement('span');
+  txt.style.flex='1 1 220px';
+  txt.textContent = 'Imagem do resumo pronta. Se o download não começou, use os botões ao lado.';
+  const coluna = document.createElement('div');
+  coluna.style.cssText='display:flex;flex-direction:column;gap:6px';
+  const baixar = document.createElement('a');
+  baixar.href=url; baixar.download=nome; baixar.textContent='Baixar imagem';
+  baixar.style.cssText='padding:8px 12px;border-radius:8px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;text-align:center';
+  const copiar = document.createElement('button'); copiar.type='button'; copiar.textContent='Copiar imagem';
+  copiar.style.cssText='padding:8px 12px;border-radius:8px;border:1px solid var(--mut);background:transparent;color:var(--ink);font:inherit;cursor:pointer';
+  copiar.onclick=async ()=>{
+    try{
+      if(!navigator.clipboard || !window.ClipboardItem) throw new Error('sem suporte');
+      await navigator.clipboard.write([new ClipboardItem({'image/png': blob})]);
+      toast('Imagem copiada. Cole onde quiser.');
+    }catch(err){ toast('Não consegui copiar a imagem neste navegador. Use “Baixar imagem”.'); }
+  };
+  coluna.append(baixar,copiar);
+  const abrir = document.createElement('a');
+  abrir.href=url; abrir.target='_blank'; abrir.rel='noopener'; abrir.textContent='Abrir em nova aba';
+  abrir.style.cssText='padding:8px 12px;border-radius:8px;border:1px solid var(--mut);color:var(--ink);text-decoration:none';
+  const fechar = document.createElement('button'); fechar.type='button'; fechar.textContent='Fechar';
+  fechar.onclick=()=>box.remove();
+  box.append(txt,coluna,abrir,fechar);
+  document.body.appendChild(box);
+  toast('Imagem do resumo gerada.');
+}
+function capturarResumo(){
+  const el = document.querySelector('.hero-sheet');
+  if(!el){ toast('Abra a aba Resumo da ficha para gerar a imagem.'); return; }
+  const copia = el.cloneNode(true);
+  copia.querySelectorAll('[data-act="imprimir"]').forEach(b=>{ if(b.parentElement) b.parentElement.remove(); });
+  const w = el.offsetWidth, h = el.scrollHeight;
+  const css = [...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
+  const html = copia.outerHTML.replace(/<br\s*>/g,'<br/>');
+  const xhtml = `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${w}px;background:#f3f0e8;padding:0"><style>${css}</style>${html}</div>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject x="0" y="0" width="${w}" height="${h}">${xhtml}</foreignObject></svg>`;
+  const img = new Image();
+  img.onload = ()=>{
+    try{
+      const k = 2;
+      const c = document.createElement('canvas'); c.width = w*k; c.height = h*k;
+      const ctx = c.getContext('2d'); ctx.scale(k,k); ctx.fillStyle='#f3f0e8'; ctx.fillRect(0,0,w,h); ctx.drawImage(img,0,0);
+      c.toBlob(bl=>{
+        if(!bl){ falhaImagem(); return; }
+        const url = URL.createObjectURL(bl);
+        const nome = 'resumo-'+slug(F.ident.heroi||F.ident.personagem)+'.png';
+        const a=document.createElement('a'); a.href=url; a.download=nome;
+        document.body.appendChild(a); a.click(); a.remove();
+        mostraImagemPronta(url,nome,bl);
+      },'image/png');
+    }catch(err){ falhaImagem(); }
+  };
+  img.onerror = falhaImagem;
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+function salvarTxt(){
+  const blob = new Blob([paraTxt(F)],{type:'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'ficha-'+slug(F.ident.heroi||F.ident.personagem)+'.txt';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  toast('Ficha salva em TXT.');
+}
+function carregarTxt(file){
+  const r = new FileReader();
+  r.onload = ()=>{
+    try{ F = lerTxt(String(r.result)); aplicaOrigem(); ABA='ident'; afterChange(); toast('Ficha carregada.'); }
+    catch(err){ toast('Não consegui ler o arquivo: '+err.message); }
+  };
+  r.readAsText(file,'utf-8');
+}
+
+const DELETAVEIS = new Set(['pod-del','atq-del','eq-del','conh-del','trac-del','lim-del','hab-del','tec-del','tec-extra-del','ganho-del']);
+document.addEventListener('click',e=>{
+  const b = e.target.closest('[data-act]');
+  if(!b || b.disabled) return;
+  const fn = ACT[b.dataset.act];
+  if(!fn) return;
+  if(DELETAVEIS.has(b.dataset.act)){
+    const antes = JSON.stringify(F);
+    fn(b.dataset);
+    toast('Item removido.', ()=>{ F = JSON.parse(antes); afterChange(); });
+    return;
+  }
+  fn(b.dataset);
+});
+document.addEventListener('input',e=>{
+  const el = e.target;
+  if(el.id==='busca-limitacao'){ const q=el.value.trim().toLocaleLowerCase('pt-BR'); document.querySelectorAll('#main details').forEach(d=>{d.hidden=!!q&&!d.textContent.toLocaleLowerCase('pt-BR').includes(q);}); return; }
+  if(el.dataset.txt!==undefined){
+    setPath(F, el.dataset.txt, el.value); salvarLocal();
+    if(el.dataset.txt.startsWith('ident.')) renderHeader();
+  }
+  if(el.dataset.num!==undefined){
+    setPath(F, el.dataset.num, num(el.value)); salvarLocal(); renderHeader();
+  }
+});
+document.addEventListener('change',e=>{
+  const el = e.target;
+  if(el.id==='arq-file'){ if(el.files[0]) carregarTxt(el.files[0]); return; }
+  if(el.dataset.chk!==undefined){ setPath(F, el.dataset.chk, el.checked); if(el.dataset.chk.includes('limPoder')||el.dataset.chk.includes('gratis')) sincronizaAtaques(); afterChange(); return; }
+  if(el.dataset.actChk){ ACT[el.dataset.actChk](el.dataset); return; }
+  if(el.dataset.sel==='ident.origem'){
+    const anterior = F.ident.origem;
+    setPath(F, 'ident.origem', el.value);
+    const novos = (origem().concede||[]).map(c=>c.nome);
+    const perdidos = (ORIGENS[anterior]?.concede||[]).map(c=>c.nome).filter(n=>!novos.includes(n) && F.poderes.some(p=>p.nome===n));
+    aplicaOrigem();
+    if(perdidos.length) toast(`${perdidos.join(', ')} foi concedido pela origem ${anterior} e continua na ficha. Remova com ✕ se não quiser.`);
+    afterChange(); return;
+  }
+  if(el.dataset.sel!==undefined){ setPath(F, el.dataset.sel, el.value); afterChange(); return; }
+  if(el.dataset.num!==undefined){ setPath(F, el.dataset.num, num(el.value)); afterChange(); return; }
+});
+
+/* Início */
+carregarLocal();
+render();
+</script>
+</body>
+</html>
